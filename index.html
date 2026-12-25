@@ -1,63 +1,181 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8">
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taaza Basket</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Taaza Basket - Fresh Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
-body{background:#041f13;color:#fff}
-.wrap{max-width:480px;margin:auto;padding:20px 16px 120px}
-.logo{font-family:'Playfair Display';font-size:30px}.logo span{color:#f5c542}
-.hero{margin-top:22px;padding:30px 22px;border-radius:36px;background:linear-gradient(150deg,#0b5a34,#062b1a 60%,#8a5a00);box-shadow:0 30px 60px #0008;overflow:hidden;position:relative}
-.hero h1{font-family:'Playfair Display';font-size:50px;line-height:1.02}
-.hero h1 i{color:#7CFC9A}.hero p{color:#d9fbe5;margin:12px 0;line-height:1.6}
-.big{font-size:96px;text-align:center;display:block;animation:f 3s ease-in-out infinite}
-@keyframes f{50%{transform:translateY(-16px) rotate(6deg)}}
-h2{font-family:'Playfair Display';font-size:34px;margin:36px 0 6px}
-.note{color:#b7e4c7;font-size:14px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:linear-gradient(145deg,#ffffff24,#ffffff08);border:1px solid #ffffff38;backdrop-filter:blur(16px);border-radius:26px;padding:17px}
-.e{font-size:44px}.card b{display:block;margin:7px 0 3px}.card small{color:#b7e4c7}
-.price{color:#f5c542;font-weight:800;font-size:19px;margin-top:5px}
-.add{width:100%;margin-top:11px;border:0;background:#22c55e;color:#fff;padding:11px;border-radius:30px;font-weight:800}
-.combo{background:linear-gradient(135deg,#f5c542,#ff7a00);color:#2a1600;border-radius:30px;padding:24px;margin-top:16px}
-.combo b{font-size:25px}.combo .add{background:#062b1a}
-.health{background:#ffffff14;border:1px solid #ffffff30;border-radius:28px;padding:22px;line-height:1.7;color:#e7fff0}
-.bar{position:fixed;bottom:14px;left:14px;right:14px;max-width:452px;margin:auto;background:#ffffff26;backdrop-filter:blur(20px);border:1px solid #fff6;border-radius:28px;padding:12px;display:flex;gap:10px}
-.bar div{flex:1;padding:6px}.bar button{border:0;background:#25d366;color:#fff;padding:0 18px;border-radius:20px;font-weight:800}
-</style></head><body><div class="wrap">
-<div class="logo">Taaza <span>Basket</span></div>
-<section class="hero"><h1>Fresh Today,<br><i>Healthy</i> Tomorrow</h1>
-<p>Mohali ki sabse taazi sabzi, fruit aur live juice. Ghar baithe order karo.</p>
-<span class="big">🥤</span><p><b>Special Banana Shake ₹130</b></p>
-<button class="add" onclick="add('Banana Shake',130)">Order Karo +</button></section>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Outfit,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#FFF6E5;color:#17351F;max-width:480px;margin:auto;padding-bottom:96px;overflow-x:hidden}
+.leaf{position:fixed;top:-40px;font-size:22px;z-index:50;pointer-events:none;animation:fall 10s linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+header{background:radial-gradient(circle at 85% 10%,#2E9E5B,#0B3D22 65%);color:#fff;padding:20px 18px 28px;border-radius:0 0 36px 36px;text-align:center;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#FFE3A3}
+.logo{font-size:62px;margin-top:8px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 12px 14px #0006)}
+h1{font-family:Fraunces,serif;font-size:47px;line-height:.95;letter-spacing:1px;background:linear-gradient(90deg,#fff,#FFC94D,#7CFC9B,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+.tag{color:#FFE3A3;font-weight:700;margin:8px 0 15px}
+.search{width:100%;border:0;outline:0;border-radius:50px;padding:14px 18px;font-size:16px}
+.badges{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.badges span{background:#ffffff22;border:1px solid #ffffff44;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:800}
+.ad{margin:16px;border-radius:26px;padding:21px;color:#fff;min-height:138px;box-shadow:0 14px 28px #ff8a0044;transition:.5s;animation:pop .5s}
+.ad .big{float:right;font-size:62px;animation:float 2.4s ease-in-out infinite}
+.ad b{font-family:Fraunces,serif;font-size:29px;line-height:1.05;display:block}
+.ad p{font-weight:700;margin-top:6px}
+.dots{text-align:center;margin-top:-8px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d8c9a3;margin:3px}.dots i.on{background:#176B3A;width:22px;border-radius:10px}
+h2{font-family:Fraunces,serif;margin:22px 16px 12px;font-size:27px}
+h2 small{float:right;font-family:Outfit;font-size:13px;color:#E67E00;margin-top:9px}
+.cats{display:flex;gap:12px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
+.cat{background:#fff;border:2px solid transparent;border-radius:21px;padding:14px 8px;text-align:center;min-width:84px;font-weight:800;box-shadow:0 7px 17px #0001;cursor:pointer}
+.cat.on{border-color:#FF8A00;background:#FFF0D6}
+.cat i{font-size:36px;display:block;font-style:normal;animation:float 3.5s ease-in-out infinite}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+.card{background:#fff;border-radius:23px;padding:15px;box-shadow:0 9px 21px #0001;position:relative;animation:pop .4s}
+.off{position:absolute;top:10px;left:10px;background:#E53935;color:#fff;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900;z-index:2}
+.emo{font-size:60px;text-align:center;padding:12px 0 4px;animation:float 4s ease-in-out infinite}
+.card h3{font-size:17px}.unit{color:#888;font-size:12px;margin:2px 0 5px}
+.price{font-weight:900;font-size:20px;color:#176B3A}.old{text-decoration:line-through;color:#aaa;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:10px}
+.add{flex:1;border:0;background:linear-gradient(90deg,#176B3A,#25A35A);color:#fff;padding:11px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer}
+.pm{width:36px;height:40px;border:0;border-radius:12px;background:#FFF0D6;color:#B35C00;font-size:20px;font-weight:900;cursor:pointer}
+.count{min-width:18px;text-align:center;font-weight:900}
+.combo{margin:0 16px 14px;background:linear-gradient(130deg,#0B3D22,#176B3A);color:#fff;border-radius:25px;padding:20px;box-shadow:0 12px 24px #0b3d2244}
+.combo b{color:#FFC94D;font-size:24px;font-family:Fraunces,serif}
+.combo p{margin:6px 0 12px;line-height:1.45}
+.combo .add{background:linear-gradient(90deg,#FF8A00,#FFC94D);color:#442b00}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.why div{background:#fff;border-radius:20px;padding:16px;font-weight:800;box-shadow:0 7px 16px #0001}
+.why i{font-size:30px;display:block;font-style:normal;margin-bottom:6px}
+footer{text-align:center;padding:28px 20px 8px;color:#777;line-height:1.6}
+footer b{font-family:Fraunces,serif;color:#176B3A;font-size:22px}
+.bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:452px;background:linear-gradient(90deg,#1DA851,#25D366);color:#fff;border:0;padding:16px;border-radius:20px;font-size:17px;font-weight:900;box-shadow:0 13px 27px #0004;z-index:60;cursor:pointer}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);background:#17351F;color:#fff;padding:12px 18px;border-radius:40px;font-weight:800;z-index:99;transition:.35s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="leaf" style="left:7%">🍃</div>
+<div class="leaf" style="left:38%;animation-delay:3s">🌿</div>
+<div class="leaf" style="left:68%;animation-delay:6s">🍃</div>
+<div class="leaf" style="left:88%;animation-delay:1.5s">🌿</div>
+<div class="toast" id="toast">Add ho gaya ✅</div>
 
-<h2>🥬 Saari Sabzi</h2><p class="note">Roz subah taazi, rate saaf saaf</p>
-<div class="grid" id="veg"></div>
+<header>
+<div class="top"><span>📍 Ghar Tak Delivery</span><span>📞 7017371981</span></div>
+<div class="logo">🧺</div>
+<h1>TAAZA<br>BASKET</h1>
+<p class="tag">✦ Fresh • Premium • Luxury ✦</p>
+<input class="search" id="search" placeholder="🔍 Sabzi, phal, juice dhundo..." oninput="render()">
+<div class="badges"><span>🌿 100% Fresh</span><span>🚚 Fast Delivery</span><span>⭐ 4.8 Rating</span></div>
+</header>
 
-<h2>🍊 Fresh Juice</h2><p class="note">Live banta hai, bina milawat</p>
-<div class="grid" id="juice"></div>
+<div class="ad" id="ad"></div>
+<div class="dots" id="dots"></div>
 
-<h2>🎁 Combo Offer</h2>
-<div class="combo"><b>Family Combo ₹299</b><p>5kg sabzi + 4 juice, ₹199+ pe 10% OFF alag</p>
-<button class="add" onclick="add('Family Combo',299)">Combo Lo +</button></div>
-<div class="combo"><b>Health Combo ₹199</b><p>Detox juice + salad sabzi, sehat ke liye best</p>
-<button class="add" onclick="add('Health Combo',199)">Combo Lo +</button></div>
+<h2>Category <small>Sab dekho ›</small></h2>
+<div class="cats" id="cats"></div>
 
-<h2>💚 Health Baat</h2>
-<div class="health">Roz ek glass fresh juice, khoon saaf, pet halka, chehra chamke. Taazi sabzi matlab dawa kam, sehat zyada. Yahi Taaza Basket ka waada hai.</div>
+<h2>Fresh Today 🔥 <small id="found"></small></h2>
+<div class="grid" id="grid"></div>
 
-<h2>🏪 Franchise</h2>
-<div class="health">Taaza Basket brand ke saath apni dukan kholo. Booth 23, TDI 110, Mohali. Instagram @taazabasket_110</div>
+<h2>Combo Packs 🎁</h2>
+<div id="combos"></div>
+
+<h2>Taaza Basket Kyun? 💚</h2>
+<div class="why">
+<div><i>🥬</i>Roz Taaza Sabzi</div>
+<div><i>🍊</i>Meethe Phal</div>
+<div><i>💰</i>Sasta Daam</div>
+<div><i>📲</i>WhatsApp Order</div>
 </div>
-<div class="bar"><div><b id="t">₹0</b><br><small id="c">0 item</small></div>
-<button onclick="order()">WhatsApp Order ➜</button></div>
+
+<footer><b>TAAZA BASKET</b><br>Fresh khao, sehat banao 🌿<br>Order: 7017371981</footer>
+
+<button class="bar" onclick="order()">🛒 <span id="cartText">0 item • ₹0</span> &nbsp;|&nbsp; WhatsApp Order ➜</button>
+
 <script>
-const veg=[['🍅','Tamatar',40],['🥔','Aloo',35],['🧅','Pyaaz',45],['🥦','Broccoli',60],['🥕','Gajar',50],['🥒','Kheera',40],['🍆','Baingan',45],['🫑','Shimla Mirch',70],['🥬','Palak',30],['🌽','Bhutta',25],['🍋','Nimbu',60],['🧄','Lehsun',120]];
-const juice=[['🍊','Orange',80],['🍍','Pineapple',90],['🥕','Carrot',70],['🍎','Apple',110],['🥭','Mango Shake',120],['🍓','Strawberry',130],['🍉','Watermelon',80],['🥝','Kiwi',140]];
-let cart=[],sum=0;
-const show=(id,d)=>document.getElementById(id).innerHTML=d.map(x=>`<div class="card"><span class="e">${x[0]}</span><b>${x[1]}</b><small>Taaza / Fresh</small><div class="price">₹${x[2]}</div><button class="add" onclick="add('${x[1]}',${x[2]})">Add +</button></div>`).join('');
-show('veg',veg);show('juice',juice);
-function add(n,p){cart.push(n+' ₹'+p);sum+=p;t.textContent='₹'+sum;c.textContent=cart.length+' item'}
-function order(){if(!cart.length)return alert('Pehle add karo');location.href='https://wa.me/919286579373?text='+encodeURIComponent('Namaste Taaza Basket, order:\n'+cart.join('\n')+'\nTotal ₹'+sum)}
-</script></body></html>
+const PHONE="917017371981";
+const CATS=[["Sab","🛒"],["Sabzi","🥬"],["Phal","🍎"],["Juice","🍊"],["Dairy","🥛"],["Masala","🌶️"]];
+const ITEMS=[
+["Tamatar","Sabzi","🍅",40,60,"1 kg"],["Aloo","Sabzi","🥔",30,45,"1 kg"],
+["Pyaaz","Sabzi","🧅",35,50,"1 kg"],["Gajar","Sabzi","🥕",50,75,"1 kg"],
+["Broccoli","Sabzi","🥦",80,120,"500 g"],["Baingan","Sabzi","🍆",45,65,"1 kg"],
+["Mirchi","Sabzi","🌶️",20,30,"250 g"],["Matar","Sabzi","🫛",70,100,"500 g"],
+["Orange","Phal","🍊",90,140,"1 kg"],["Seb","Phal","🍎",160,220,"1 kg"],
+["Kela","Phal","🍌",60,80,"1 dozen"],["Aam","Phal","🥭",150,220,"1 kg"],
+["Angoor","Phal","🍇",110,160,"500 g"],["Tarbooz","Phal","🍉",70,100,"1 piece"],
+["Ananas","Phal","🍍",90,130,"1 piece"],["Nashpati","Phal","🍐",140,190,"1 kg"],
+["Orange Juice","Juice","🧃",99,149,"Glass"],["Banana Shake","Juice","🥤",130,180,"Glass"],
+["Mango Shake","Juice","🥭",150,200,"Glass"],["Nimbu Pani","Juice","🍋",50,80,"Glass"],
+["Doodh","Dairy","🥛",60,70,"1 litre"],["Paneer","Dairy","🧀",180,240,"250 g"],
+["Dahi","Dairy","🍶",45,60,"400 g"],["Makhan","Dairy","🧈",55,70,"100 g"],
+["Haldi","Masala","🟡",40,60,"100 g"],["Garam Masala","Masala","✨",70,100,"100 g"]
+];
+const COMBOS=[
+["Family Combo",499,899,"5kg Sabzi + 2kg Phal + 2 Juice"],
+["Juice Combo",299,499,"4 Fresh Juice + Banana Shake"],
+["Phal Combo",399,649,"Seb + Orange + Kela + Angoor"]
+];
+const ADS=[
+["Taaza Basket<br>50% OFF","Aaj ka fresh ad, sirf aaj ke liye","🍊","linear-gradient(120deg,#FF8A00,#FFC94D)"],
+["Hari Bhari<br>Sabzi Fresh","Subah ki todi, seedha ghar tak","🥬","linear-gradient(120deg,#176B3A,#25A35A)"],
+["Combo Pack<br>₹499 Se Shuru","Pure parivaar ke liye bachat","🧺","linear-gradient(120deg,#7B2D8B,#E65C9A)"]
+];
+let activeCat="Sab",cart={},adNo=0;
+
+function money(n){return "₹"+n}
+function toast(t){let e=document.getElementById("toast");e.innerText=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1400)}
+function showAd(){
+let a=ADS[adNo],el=document.getElementById("ad");
+el.style.background=a[3];
+el.innerHTML='<span class="big">'+a[2]+'</span><b>'+a[0]+'</b><p>'+a[1]+'</p>';
+document.getElementById("dots").innerHTML=ADS.map((x,i)=>'<i class="'+(i==adNo?"on":"")+'"></i>').join("");
+adNo=(adNo+1)%ADS.length;
+}
+showAd();setInterval(showAd,3500);
+
+function showCats(){
+document.getElementById("cats").innerHTML=CATS.map(c=>
+'<div class="cat '+(activeCat==c[0]?"on":"")+'" onclick="setCat(\''+c[0]+'\')"><i>'+c[1]+'</i>'+c[0]+'</div>').join("");
+}
+function setCat(c){activeCat=c;showCats();render()}
+
+function qty(name){return cart[name]?cart[name].q:0}
+function change(name,price,d){
+if(!cart[name])cart[name]={p:price,q:0};
+cart[name].q+=d;
+if(cart[name].q<=0)delete cart[name];
+if(d>0)toast(name+" add ho gaya ✅");
+render();updateBar();
+}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=ITEMS.filter(i=>(activeCat=="Sab"||i[1]==activeCat)&&i[0].toLowerCase().includes(q));
+document.getElementById("found").innerText=list.length+" item";
+document.getElementById("grid").innerHTML=list.length?list.map(i=>{
+let off=Math.round((1-i[3]/i[4])*100),n=qty(i[0]);
+let btn=n==0
+?'<button class="add" onclick="change(\''+i[0]+'\','+i[3]+',1)">ADD +</button>'
+:'<button class="pm" onclick="change(\''+i[0]+'\','+i[3]+',-1)">−</button><span class="count">'+n+'</span><button class="pm" onclick="change(\''+i[0]+'\','+i[3]+',1)">+</button>';
+return '<div class="card"><span class="off">'+off+'% OFF</span><div class="emo">'+i[2]+'</div><h3>'+i[0]+'</h3><p class="unit">'+i[5]+' • ⭐4.8</p><p><span class="price">'+money(i[3])+'</span> <span class="old">'+money(i[4])+'</span></p><div class="qty">'+btn+'</div></div>';
+}).join(""):'<p style="padding:10px">Ye item nahi mila bhai 😅</p>';
+}
+document.getElementById("combos").innerHTML=COMBOS.map(c=>
+'<div class="combo"><b>'+c[0]+' '+money(c[1])+'</b><p>'+c[3]+'<br><s>'+money(c[2])+'</s> &nbsp;•&nbsp; Ghar baithe order karo</p><button class="add" onclick="change(\''+c[0]+'\','+c[1]+',1)">Combo ADD Karo +</button></div>').join("");
+
+function totals(){let n=0,t=0;for(let k in cart){n+=cart[k].q;t+=cart[k].q*cart[k].p}return[n,t]}
+function updateBar(){let a=totals();document.getElementById("cartText").innerText=a[0]+" item • "+money(a[1])}
+function order(){
+let a=totals();
+if(a[0]==0){alert("Pehle kuch ADD karo bhai");return}
+let lines=Object.keys(cart).map(k=>k+" x"+cart[k].q+" = "+money(cart[k].q*cart[k].p));
+let msg="Namaste Taaza Basket! 🧺\nMera order:\n"+lines.join("\n")+"\nTotal: "+money(a[1]);
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg));
+}
+showCats();render();updateBar();
+</script>
+</body>
+</html>
