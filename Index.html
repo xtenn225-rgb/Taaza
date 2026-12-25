@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taaza Basket</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#041f13;color:#fff}
+.wrap{max-width:480px;margin:auto;padding:20px 16px 120px}
+.logo{font-family:'Playfair Display';font-size:30px}.logo span{color:#f5c542}
+.hero{margin-top:22px;padding:30px 22px;border-radius:36px;background:linear-gradient(150deg,#0b5a34,#062b1a 60%,#8a5a00);box-shadow:0 30px 60px #0008;overflow:hidden;position:relative}
+.hero h1{font-family:'Playfair Display';font-size:50px;line-height:1.02}
+.hero h1 i{color:#7CFC9A}.hero p{color:#d9fbe5;margin:12px 0;line-height:1.6}
+.big{font-size:96px;text-align:center;display:block;animation:f 3s ease-in-out infinite}
+@keyframes f{50%{transform:translateY(-16px) rotate(6deg)}}
+h2{font-family:'Playfair Display';font-size:34px;margin:36px 0 6px}
+.note{color:#b7e4c7;font-size:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:linear-gradient(145deg,#ffffff24,#ffffff08);border:1px solid #ffffff38;backdrop-filter:blur(16px);border-radius:26px;padding:17px}
+.e{font-size:44px}.card b{display:block;margin:7px 0 3px}.card small{color:#b7e4c7}
+.price{color:#f5c542;font-weight:800;font-size:19px;margin-top:5px}
+.add{width:100%;margin-top:11px;border:0;background:#22c55e;color:#fff;padding:11px;border-radius:30px;font-weight:800}
+.combo{background:linear-gradient(135deg,#f5c542,#ff7a00);color:#2a1600;border-radius:30px;padding:24px;margin-top:16px}
+.combo b{font-size:25px}.combo .add{background:#062b1a}
+.health{background:#ffffff14;border:1px solid #ffffff30;border-radius:28px;padding:22px;line-height:1.7;color:#e7fff0}
+.bar{position:fixed;bottom:14px;left:14px;right:14px;max-width:452px;margin:auto;background:#ffffff26;backdrop-filter:blur(20px);border:1px solid #fff6;border-radius:28px;padding:12px;display:flex;gap:10px}
+.bar div{flex:1;padding:6px}.bar button{border:0;background:#25d366;color:#fff;padding:0 18px;border-radius:20px;font-weight:800}
+</style></head><body><div class="wrap">
+<div class="logo">Taaza <span>Basket</span></div>
+<section class="hero"><h1>Fresh Today,<br><i>Healthy</i> Tomorrow</h1>
+<p>Mohali ki sabse taazi sabzi, fruit aur live juice. Ghar baithe order karo.</p>
+<span class="big">🥤</span><p><b>Special Banana Shake ₹130</b></p>
+<button class="add" onclick="add('Banana Shake',130)">Order Karo +</button></section>
+
+<h2>🥬 Saari Sabzi</h2><p class="note">Roz subah taazi, rate saaf saaf</p>
+<div class="grid" id="veg"></div>
+
+<h2>🍊 Fresh Juice</h2><p class="note">Live banta hai, bina milawat</p>
+<div class="grid" id="juice"></div>
+
+<h2>🎁 Combo Offer</h2>
+<div class="combo"><b>Family Combo ₹299</b><p>5kg sabzi + 4 juice, ₹199+ pe 10% OFF alag</p>
+<button class="add" onclick="add('Family Combo',299)">Combo Lo +</button></div>
+<div class="combo"><b>Health Combo ₹199</b><p>Detox juice + salad sabzi, sehat ke liye best</p>
+<button class="add" onclick="add('Health Combo',199)">Combo Lo +</button></div>
+
+<h2>💚 Health Baat</h2>
+<div class="health">Roz ek glass fresh juice, khoon saaf, pet halka, chehra chamke. Taazi sabzi matlab dawa kam, sehat zyada. Yahi Taaza Basket ka waada hai.</div>
+
+<h2>🏪 Franchise</h2>
+<div class="health">Taaza Basket brand ke saath apni dukan kholo. Booth 23, TDI 110, Mohali. Instagram @taazabasket_110</div>
+</div>
+<div class="bar"><div><b id="t">₹0</b><br><small id="c">0 item</small></div>
+<button onclick="order()">WhatsApp Order ➜</button></div>
+<script>
+const veg=[['🍅','Tamatar',40],['🥔','Aloo',35],['🧅','Pyaaz',45],['🥦','Broccoli',60],['🥕','Gajar',50],['🥒','Kheera',40],['🍆','Baingan',45],['🫑','Shimla Mirch',70],['🥬','Palak',30],['🌽','Bhutta',25],['🍋','Nimbu',60],['🧄','Lehsun',120]];
+const juice=[['🍊','Orange',80],['🍍','Pineapple',90],['🥕','Carrot',70],['🍎','Apple',110],['🥭','Mango Shake',120],['🍓','Strawberry',130],['🍉','Watermelon',80],['🥝','Kiwi',140]];
+let cart=[],sum=0;
+const show=(id,d)=>document.getElementById(id).innerHTML=d.map(x=>`<div class="card"><span class="e">${x[0]}</span><b>${x[1]}</b><small>Taaza / Fresh</small><div class="price">₹${x[2]}</div><button class="add" onclick="add('${x[1]}',${x[2]})">Add +</button></div>`).join('');
+show('veg',veg);show('juice',juice);
+function add(n,p){cart.push(n+' ₹'+p);sum+=p;t.textContent='₹'+sum;c.textContent=cart.length+' item'}
+function order(){if(!cart.length)return alert('Pehle add karo');location.href='https://wa.me/919286579373?text='+encodeURIComponent('Namaste Taaza Basket, order:\n'+cart.join('\n')+'\nTotal ₹'+sum)}
+</script></body></html>
