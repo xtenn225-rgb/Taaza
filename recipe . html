@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaj Kya Banana Hai? | Taaza Basket</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif;-webkit-tap-highlight-color:transparent}
+body{background:#0b0805;color:#f5ead9;padding-bottom:105px;overflow-x:hidden}
+header{text-align:center;padding:36px 18px 8px;background:radial-gradient(circle at 50% 0,#553207,#0b0805 72%)}
+.steam{font-size:28px;animation:steam 1.8s ease-in-out infinite}
+@keyframes steam{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-8px);opacity:1}}
+h1{font-size:39px;color:#f2c14e;text-shadow:0 0 26px rgba(242,193,78,.5);margin:8px 0}
+.tag{color:#e0cfa9;font-size:17px;line-height:1.55}
+.concept{max-width:660px;margin:20px 16px;background:linear-gradient(160deg,#1d150c,#120d08);border:1.5px solid #f2c14e;border-radius:22px;padding:22px 16px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+@media(min-width:700px){.concept{margin:20px auto}}
+.concept .big-line{font-size:22px;color:#f2c14e;font-weight:bold;line-height:1.5}
+.how{display:flex;justify-content:space-around;gap:8px;margin-top:18px;font-size:14.5px;line-height:1.5;color:#e6d7ba}
+.how b{color:#fff;display:block;font-size:16px}
+.spin{display:block;margin:6px auto;max-width:660px;width:calc(100% - 32px);background:linear-gradient(135deg,#ffe08a,#f2c14e,#e07b24);color:#1a1005;border:none;padding:18px;border-radius:18px;font-size:20px;font-weight:bold;box-shadow:0 12px 35px rgba(224,123,36,.35);cursor:pointer}
+.search{display:block;margin:16px auto 2px;max-width:660px;width:calc(100% - 32px);background:#17110b;border:1px solid #6b5322;color:#f5ead9;padding:15px 18px;border-radius:16px;font-size:17px;outline:none}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:16px;scrollbar-width:none;max-width:760px;margin:auto}
+.filters button{white-space:nowrap;background:#1a140e;color:#f5ead9;border:1px solid #6b5322;padding:10px 16px;border-radius:30px;font-size:15px;cursor:pointer}
+.filters button.on{background:#f2c14e;color:#1a1005;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 16px 16px;max-width:760px;margin:auto}
+.card{position:relative;background:linear-gradient(160deg,#251b10,#120d08);border:1px solid #55401e;border-radius:24px;padding:20px 13px;text-align:center;cursor:pointer;animation:rise .55s both;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card:active{transform:scale(.97)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.heart{position:absolute;top:10px;right:12px;font-size:22px;background:none;border:none;cursor:pointer}
+.emoji{font-size:60px;filter:drop-shadow(0 14px 15px rgba(0,0,0,.65));animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.card h3{color:#f2c14e;font-size:20px;margin:10px 0 5px}
+.card p{color:#cdbb98;font-size:14px;line-height:1.45}
+.from{margin-top:10px;color:#9fc97f;font-weight:bold}
+.cut-tag{display:inline-block;margin-top:8px;background:#223311;color:#b7e28f;font-size:12.5px;padding:5px 10px;border-radius:20px}
+#detail{display:none;max-width:660px;margin:auto;padding:18px 16px}
+.back{background:none;border:1px solid #f2c14e;color:#f2c14e;padding:10px 18px;border-radius:30px;font-size:16px;cursor:pointer}
+.hero{text-align:center;padding:22px 0 6px}
+.hero .emoji{font-size:115px}
+.hero h2{font-size:41px;color:#f2c14e;margin:10px 0 6px;text-shadow:0 0 22px rgba(242,193,78,.4)}
+.badges{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.badges span{border:1px solid #f2c14e;color:#f2c14e;padding:8px 13px;border-radius:30px;font-size:14px}
+.save{background:linear-gradient(135deg,#223311,#16240b);border:1px solid #7fb84f;color:#c9f0a3;border-radius:18px;padding:16px;text-align:center;font-size:17px;line-height:1.55;margin:14px 0}
+.box{background:#17110b;border:1px solid #3a2c1c;border-radius:20px;padding:20px;margin:16px 0}
+.box h3{color:#f2c14e;font-size:23px;margin-bottom:6px}
+.box .hint{color:#b7a37c;font-size:14.5px;margin-bottom:12px;line-height:1.5}
+.people{display:flex;align-items:center;justify-content:center;gap:24px;font-size:25px;padding:6px 0}
+.people button{width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#ffe08a,#e07b24);font-size:28px;font-weight:bold;cursor:pointer}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #3a2c1c;font-size:17px;animation:slide .5s both}
+@keyframes slide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.row small{display:block;color:#9fc97f;font-size:13.5px;margin-top:3px}
+.row .qty{white-space:nowrap;color:#f2c14e;font-weight:bold}
+.spice{display:flex;gap:9px}
+.spice button{flex:1;background:#120d08;color:#f5ead9;border:1px solid #6b5322;padding:13px 4px;border-radius:14px;font-size:16px;cursor:pointer}
+.spice button.on{background:#f2c14e;color:#1a1005;font-weight:bold}
+.toggle{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:10px 0;gap:12px}
+.toggle input{width:27px;height:27px;accent-color:#f2c14e;flex:none}
+.step{padding:14px 0;border-bottom:1px dashed #3a2c1c;font-size:17.5px;line-height:1.6}
+.step b{color:#f2c14e}
+.timer{margin-top:8px;background:#120d08;border:1px solid #f2c14e;color:#f2c14e;padding:9px 16px;border-radius:30px;font-size:15px;cursor:pointer}
+.trust{line-height:2.05;color:#e6d7ba;font-size:16px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:rgba(20,14,8,.97);border-top:1.5px solid #f2c14e;padding:13px 14px;display:none;gap:12px;align-items:center;z-index:9}
+#total{font-size:26px;color:#f2c14e;font-weight:bold;white-space:nowrap}
+#total small{display:block;font-size:12px;color:#cdbb98;font-weight:normal}
+.order{flex:1;border:none;padding:18px;border-radius:16px;font-size:19px;font-weight:bold;color:#1a1005;background:linear-gradient(135deg,#ffe08a,#f2c14e,#e07b24);cursor:pointer;box-shadow:0 10px 28px rgba(224,123,36,.35)}
+.note{text-align:center;color:#a99572;font-size:14.5px;padding:8px 18px 20px;line-height:1.7}
+.empty{text-align:center;color:#cdbb98;padding:34px 18px;font-size:17px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header>
+    <div class="steam">♨ ✨ ♨</div>
+    <h1>Aaj Kya Banana Hai?</h1>
+    <p class="tag">Recipe dekho. Kati hui taazi sabzi ghar mangao.<br>Seedha kadhai me daalo.</p>
+  </header>
+
+  <div class="concept">
+    <div class="big-line">Recipe muft hai.<br>Paise sirf kati hui sabzi ke hain.</div>
+    <div class="how">
+      <div>1️⃣<b>Recipe chuno</b>kya banana hai</div>
+      <div>2️⃣<b>Hum kaatenge</b>gram ke hisaab se</div>
+      <div>3️⃣<b>Ghar aayegi</b>kaatna kuch nahi</div>
+    </div>
+  </div>
+
+  <button class="spin" onclick="surprise()">🎡 Samajh Nahi Aa Raha? Dabao!</button>
+  <input class="search" id="search" placeholder="🔍 Recipe dhundho... jaise paneer" oninput="renderGrid()">
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">✅ Sabzi order ke baad kategi &nbsp;•&nbsp; ✅ Tol ke photo WhatsApp pe<br>✅ Koi sabzi kharab nikli to badli free</p>
+</div>
+
+<div id="detail"></div>
+<div class="bar" id="bar"><div id="total"></div>
+<button class="order" onclick="orderNow()">Kati Sabzi Ka Pack Lo →</button></div>
+
+<script>
+const R=[
+{name:"Pav Bhaji",e:"🍛",time:25,level:"Aasaan",price:51,hotel:160,tags:["khaas","sasta"],desc:"Makkhan wali, bazaar jaisi",extra:"Pav",
+ ing:[["🥔 Aalu",100,"gram","chhote tukdo me kata"],["🍅 Tamatar",150,"gram","bareek kata"],["🧅 Pyaaz",75,"gram","bareek kata"],["🫑 Shimla Mirch",50,"gram","chhota kata"],["🫛 Matar",50,"gram","chhila hua"],["🥦 Phool Gobhi",75,"gram","chhote phool"]],
+ steps:[[10,"Saari sabzi ubalo, aalu naram ho jaye."],[5,"Makkhan me pyaaz tamatar bhuno."],[7,"Masala daalo, ubli sabzi masal masal ke milao."],[3,"Pav makkhan me seko, upar hara dhaniya. Taiyaar."]]},
+{name:"Kadhai Paneer",e:"🧀",time:30,level:"Medium",price:95,hotel:240,tags:["khaas"],desc:"Dhaba style, masaledar",extra:"Butter Naan",
+ ing:[["🧀 Paneer",100,"gram","bade tukdo me kata"],["🫑 Shimla Mirch",75,"gram","bada kata"],["🧅 Pyaaz",75,"gram","pankhudi jaisa kata"],["🍅 Tamatar",100,"gram","bareek kata"],["🌶 Hari Mirch",1,"","beech se kati"]],
+ steps:[[4,"Paneer halka sa sek ke alag rakho."],[5,"Pyaaz shimla mirch tez aanch pe bhuno."],[8,"Tamatar masala bhuno, tel chhode tab tak."],[3,"Paneer milao. Taiyaar."]]},
+{name:"Palak Paneer",e:"🥬",time:25,level:"Aasaan",price:80,hotel:220,tags:["halka","bina"],desc:"Sehat bhi, swaad bhi",extra:"Roti",
+ ing:[["🥬 Palak",200,"gram","dhoya, kata hua"],["🧀 Paneer",75,"gram","tukdo me kata"],["🍅 Tamatar",75,"gram","bareek kata"],["🧄 Lahsun",4,"kali","chhila hua"]],
+ steps:[[3,"Palak ubalo, thande paani me daalo, hari rahegi."],[2,"Palak pees lo."],[5,"Lahsun tamatar bhuno, palak milao."],[4,"Paneer daalo. Taiyaar."]]},
+{name:"Chole",e:"🫘",time:40,level:"Medium",price:55,hotel:150,tags:["khaas","sasta"],desc:"Ravivaar wala khana",extra:"Bhature ka Aata",
+ ing:[["🫘 Kabuli Chana",100,"gram","bhigone ke liye taiyaar"],["🧅 Pyaaz",100,"gram","bareek kata"],["🍅 Tamatar",150,"gram","bareek kata"],["🫚 Adrak",15,"gram","lambe tukde kate"]],
+ steps:[[0,"Chana raat bhar bhigo do."],[15,"Subah cooker me 5 seeti."],[10,"Pyaaz tamatar ka masala bhuno."],[10,"Chana milao, ubalo. Taiyaar."]]},
+{name:"Mix Veg",e:"🥦",time:20,level:"Aasaan",price:45,hotel:170,tags:["jaldi","sasta","halka"],desc:"Roz wala, halka phulka",extra:"Roti",
+ ing:[["🥦 Phool Gobhi",75,"gram","chhote phool"],["🥕 Gajar",50,"gram","gole tukde kati"],["🫛 Matar",50,"gram","chhila hua"],["🥔 Aalu",75,"gram","tukdo me kata"],["🫘 Beans",50,"gram","chhoti kati"]],
+ steps:[[3,"Tel me jeera, pyaaz bhuno."],[2,"Saari kati sabzi daalo, namak haldi."],[12,"Dhak ke pakao, beech me chalao."],[1,"Garam masala upar. Taiyaar."]]},
+{name:"Aloo Gobhi",e:"🥔",time:20,level:"Aasaan",price:40,hotel:150,tags:["jaldi","sasta","bina"],desc:"Ghar jaisi, sukhi wali",extra:"Paratha",
+ ing:[["🥔 Aalu",125,"gram","lambe tukde kate"],["🥦 Phool Gobhi",150,"gram","bade phool"],["🍅 Tamatar",75,"gram","kata hua"],["🫚 Adrak",10,"gram","bareek kata"]],
+ steps:[[6,"Aalu gobhi halka sek ke nikalo."],[4,"Adrak tamatar masala bhuno."],[10,"Sabzi milao, dhak ke pakao."],[1,"Hara dhaniya upar. Taiyaar."]]},
+{name:"Bhindi Masala",e:"🌿",time:18,level:"Aasaan",price:48,hotel:160,tags:["jaldi","halka"],desc:"Chipchipi bilkul nahi",extra:"Roti",
+ ing:[["🌿 Bhindi",200,"gram","dho ke, sukha ke kati"],["🧅 Pyaaz",75,"gram","lambe tukde kata"],["🍅 Tamatar",75,"gram","kata hua"]],
+ steps:[[6,"Bhindi tez aanch pe seko."],[5,"Pyaaz tamatar masala alag bhuno."],[3,"Dono milao, amchur upar. Taiyaar."]]},
+{name:"Dal Tadka",e:"🍲",time:22,level:"Aasaan",price:38,hotel:140,tags:["jaldi","sasta","halka","bina"],desc:"Ghee ke tadke wali",extra:"Chawal",
+ ing:[["🍲 Arhar Dal",75,"gram","dhuli hui"],["🍅 Tamatar",75,"gram","kata hua"],["🧄 Lahsun",4,"kali","chhila hua"],["🌶 Sukhi Mirch",2,"","taiyaar"]],
+ steps:[[12,"Dal haldi namak ke saath 3 seeti."],[2,"Ghee me lahsun, mirch, jeera."],[3,"Tamatar bhuno."],[1,"Tadka dal pe, dhak do. Taiyaar."]]}
+];
+const F=[["all","🍽 Sab"],["jaldi","⏱ Jaldi Wala"],["sasta","💰 Sasta"],["khaas","👑 Khaas"],["halka","🌿 Halka"],["bina","🙏 Bina Lahsun Pyaaz"],["fav","❤️ Pasandeeda"]];
+let filter="all",cur=null,people=2,masala=true,extra=false,spice="Medium";
+let favs=JSON.parse(localStorage.getItem("tb_favs")||"[]");
+
+function renderFilters(){
+ document.getElementById("filters").innerHTML=F.map(f=>
+ `<button class="${f[0]==filter?'on':''}" onclick="filter='${f[0]}';renderFilters();renderGrid()">${f[1]}</button>`).join("");
+}
+function toggleFav(ev,name){ev.stopPropagation();
+ favs=favs.includes(name)?favs.filter(x=>x!=name):[...favs,name];
+ localStorage.setItem("tb_favs",JSON.stringify(favs));renderGrid();}
+function renderGrid(){
+ const q=(document.getElementById("search").value||"").toLowerCase();
+ let list=R.filter(r=>(filter=="all"||(filter=="fav"?favs.includes(r.name):r.tags.includes(filter)))
+   &&r.name.toLowerCase().includes(q));
+ document.getElementById("grid").innerHTML=list.length?list.map((r,i)=>
+ `<div class="card" style="animation-delay:${i*0.07}s" onclick="openRecipe(${R.indexOf(r)})">
+   <button class="heart" onclick="toggleFav(event,'${r.name}')">${favs.includes(r.name)?"❤️":"🤍"}</button>
+   <div class="emoji">${r.e}</div><h3>${r.name}</h3>
+   <p>${r.desc}<br>⏱ ${r.time} minute • ${r.level}</p>
+   <span class="cut-tag">🔪 Kati hui sabzi milegi</span>
+   <div class="from">2 logo ka pack ₹${r.price*2} se</div></div>`).join("")
+ :`<div class="empty">Ye recipe abhi nahi hai bhai.<br>Upar wali me se chuno, sab badhiya hain. 🍛</div>`;
+}
+function surprise(){const b=document.querySelector(".spin");let n=0;
+ const t=setInterval(()=>{b.textContent="🎡 "+R[Math.floor(Math.random()*R.length)].name+"...";
+  if(++n>12){clearInterval(t);b.textContent="🎡 Samajh Nahi Aa Raha? Dabao!";
+   openRecipe(Math.floor(Math.random()*R.length));}},110);}
+function openRecipe(i){cur=R[i];people=2;masala=true;extra=false;spice="Medium";
+ document.getElementById("home").style.display="none";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("bar").style.display="flex";
+ window.scrollTo(0,0);renderDetail();}
+function goHome(){document.getElementById("home").style.display="block";
+ document.getElementById("detail").style.display="none";
+ document.getElementById("bar").style.display="none";window.scrollTo(0,0);}
+function change(n){people=Math.min(10,Math.max(1,people+n));renderDetail();}
+function startTimer(btn,min){let s=min*60;btn.disabled=true;
+ const t=setInterval(()=>{s--;btn.textContent="⏳ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" bacha";
+  if(s<=0){clearInterval(t);btn.textContent="🔔 Ho gaya! Agla step";
+   if(navigator.vibrate)navigator.vibrate([200,100,200]);}},1000);}
+function renderDetail(){
+ const veg=cur.price*people,mas=masala?8*people:0,ext=extra?15*people:0,total=veg+mas+ext;
+ const bachat=cur.hotel*people-total;
+ document.getElementById("detail").innerHTML=`
+ <button class="back" onclick="goHome()">← Saari Recipe</button>
+ <div class="hero"><div class="steam">♨ ♨ ♨</div><div class="emoji">${cur.e}</div>
+ <h2>${cur.name}</h2><p class="tag">${cur.desc}</p>
+ <div class="badges"><span>⏱ ${cur.time} minute</span><span>⭐ ${cur.level}</span><span>🔪 Sabzi kati hui</span></div></div>
+ <div class="save">🏨 Hotel me yahi khana ₹${cur.hotel*people} ka padta.<br>
+ <b>Ghar pe pack se ₹${total}. Bachat ₹${bachat}.</b></div>
+ <div class="box"><h3>Kitne logo ke liye?</h3>
+ <p class="hint">Log badhao, sabzi gram ke hisaab se apne aap badh jayegi.</p>
+ <div class="people"><button onclick="change(-1)">−</button><span><b>${people}</b> log</span><button onclick="change(1)">+</button></div></div>
+ <div class="box"><h3>🔪 Kati hui sabzi, itni aayegi</h3>
+ <p class="hint">Dhuli hui, kati hui, taiyaar. Tumhe sirf kadhai me daalna hai.</p>
+ ${cur.ing.map((x,i)=>`<div class="row" style="animation-delay:${i*0.09}s">
+   <span>${x[0]}<small>${x[3]}</small></span><span class="qty">${x[1]*people} ${x[2]}</span></div>`).join("")}</div>
+ <div class="box"><h3>🌶 Teekha kitna?</h3><p class="hint">Masala pack usi hisaab se banega.</p>
+ <div class="spice">${["Halka","Medium","Teekha"].map(s=>
+  `<button class="${spice==s?'on':''}" onclick="spice='${s}';renderDetail()">${s}</button>`).join("")}</div></div>
+ <div class="box"><h3>Saath me chahiye?</h3>
+ <label class="toggle"><span>🌶 Masala pack (${spice}) <b style="color:#f2c14e">+₹${8*people}</b></span>
+ <input type="checkbox" ${masala?"checked":""} onchange="masala=this.checked;renderDetail()"></label>
+ <label class="toggle"><span>🍞 ${cur.extra} <b style="color:#f2c14e">+₹${15*people}</b></span>
+ <input type="checkbox" ${extra?"checked":""} onchange="extra=this.checked;renderDetail()"></label></div>
+ <div class="box"><h3>Daam tod ke, kuch chhupa nahi</h3>
+ <div class="row"><span>🔪 Kati hui sabzi</span><span>₹${veg}</span></div>
+ <div class="row"><span>🌶 Masala pack</span><span>₹${mas}</span></div>
+ <div class="row"><span>🍞 ${cur.extra}</span><span>₹${ext}</span></div>
+ <div class="row"><span><b>Ek aadmi ka khana</b></span><span class="qty">₹${Math.round(total/people)}</span></div></div>
+ <div class="box"><h3>👨‍🍳 Banana kaise hai</h3>
+ <p class="hint">Step padho, timer dabao, aaram se banao.</p>
+ ${cur.steps.map((s,i)=>`<div class="step"><b>Step ${i+1}.</b> ${s[1]}
+ ${s[0]?`<br><button class="timer" onclick="startTimer(this,${s[0]})">⏱ ${s[0]} minute ka timer</button>`:""}</div>`).join("")}</div>
+ <div class="box trust">✅ Sabzi order ke baad kategi, pehle se kati nahi rakhi<br>
+ ✅ Wazan tol ke photo WhatsApp pe milegi<br>
+ ✅ Koi sabzi kharab nikli to badli free<br>
+ ✅ Recipe hamesha muft, paise sirf sabzi ke</div>`;
+ document.getElementById("total").innerHTML="₹"+total+`<small>${people} logo ka pack</small>`;
+}
+function orderNow(){
+ alert("✅ "+cur.name+" ka kati sabzi pack taiyaar!\n"+people+" logo ke liye • Teekha: "+spice+
+ "\n\nAb purani website pe order pura karo, pack wahan jud jayega.");
+}
+renderFilters();renderGrid();
+</script>
+</body>
+</html>
