@@ -125,6 +125,10 @@ function noiseBuf(s){var l=audio.sampleRate*s,b=audio.createBuffer(1,l,audio.sam
 function soundOn(){if(audio)return;audio=new(window.AudioContext||window.webkitAudioContext)();
 master=audio.createGain();master.gain.value=.9;master.connect(audio.destination);
 document.getElementById("hint").style.display="none";
+                   var m=new Audio("music.mp3");m.loop=true;m.volume=0;m.play();
+var mv=0,mt=0;
+var fadeIn=setInterval(function(){mv+=.02;if(mv>=.3){mv=.3;clearInterval(fadeIn)}m.volume=mv},200);
+setInterval(function(){mt+=.12;m.volume=Math.max(.16,Math.min(.42,.3+Math.sin(mt)*.11))},300);
 var s=audio.createBufferSource();s.buffer=noiseBuf(2);s.loop=true;var f=audio.createBiquadFilter();f.type="lowpass";f.frequency.value=1050;var g=audio.createGain();g.gain.value=.026;s.connect(f);f.connect(g);g.connect(master);s.start();
 [261.6,329.6,392].forEach(function(fr){var o=audio.createOscillator(),g2=audio.createGain();o.type="sine";o.frequency.value=fr;g2.gain.value=.01;o.connect(g2);g2.connect(master);o.start()})}
 addEventListener("pointerdown",soundOn);
