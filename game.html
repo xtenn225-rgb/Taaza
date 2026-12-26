@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Sabzi Kaato, Chhoot Jeeto | Taaza Basket</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+body{background:#04150b;color:#f4fbf2;height:100dvh;overflow:hidden}
+#field{position:fixed;inset:0;background:radial-gradient(circle at 50% -10%,#256b3d,#04150b 72%)}
+.rays{position:absolute;left:50%;top:44%;width:620px;height:620px;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(126,231,135,.08) 0deg 9deg,transparent 9deg 22deg);animation:spin 30s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#trail{position:fixed;inset:0;z-index:6;pointer-events:none}
+.topbar{position:relative;z-index:10;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;background:rgba(7,19,12,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(242,193,78,.4)}
+.logo{font-family:"Playfair Display",serif;font-size:20px;font-weight:900}.logo span{color:#7ee787}
+.coins{background:linear-gradient(135deg,#ffe08a,#e07b24);color:#1a1005;font-weight:800;padding:8px 15px;border-radius:24px;font-size:14.5px;box-shadow:0 10px 24px rgba(224,123,36,.4)}
+.hud{position:relative;z-index:10;display:flex;justify-content:space-around;text-align:center;padding:13px 8px 4px}
+.hud small{display:block;color:#9dbfa2;font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+.hud b{font-size:27px;color:#ffe08a;text-shadow:0 3px 12px rgba(0,0,0,.6)}
+#combo{color:#ff9d2e}
+.timebar{position:relative;z-index:10;height:10px;margin:10px 16px;background:rgba(255,255,255,.13);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+#timefill{height:100%;width:100%;background:linear-gradient(90deg,#7ee787,#f2c14e,#e07b24);transition:width .2s linear}
+#fever{position:relative;z-index:10;text-align:center;font-weight:800;font-size:19px;color:#ff9d2e;height:26px;text-shadow:0 0 18px rgba(255,140,0,.8);letter-spacing:1px}
+.veg{position:absolute;z-index:3;cursor:pointer;filter:drop-shadow(0 16px 16px rgba(0,0,0,.55));padding:10px;will-change:transform}
+.veg.gold{filter:drop-shadow(0 0 26px #f2c14e) drop-shadow(0 16px 16px rgba(0,0,0,.5))}
+.veg.boss{filter:drop-shadow(0 0 30px rgba(255,120,0,.75)) drop-shadow(0 18px 18px rgba(0,0,0,.6))}
+.half{position:absolute;z-index:4;pointer-events:none;animation:halfFly .7s ease-out forwards}
+@keyframes halfFly{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.55);opacity:0}}
+.drop{position:absolute;z-index:4;width:11px;height:11px;border-radius:50%;pointer-events:none;animation:dropFly .65s ease-out forwards}
+@keyframes dropFly{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+.pop{position:absolute;z-index:7;font-weight:800;font-size:24px;color:#ffe08a;pointer-events:none;text-shadow:0 3px 12px #000;animation:rise .85s ease-out forwards}
+.pop.bad{color:#ff6b6b}.pop.big{font-size:34px;color:#ff9d2e}
+@keyframes rise{to{transform:translateY(-78px) scale(1.3);opacity:0}}
+.flash{position:fixed;inset:0;background:rgba(255,40,40,.3);z-index:20;pointer-events:none;opacity:0;transition:opacity .12s}
+.goldFlash{position:fixed;inset:0;background:radial-gradient(circle,rgba(255,224,138,.4),transparent 65%);z-index:20;pointer-events:none;opacity:0;transition:opacity .15s}
+#count{position:fixed;inset:0;z-index:30;display:none;place-items:center;font-family:"Playfair Display",serif;font-size:130px;font-weight:900;color:#ffe08a;text-shadow:0 8px 0 rgba(0,0,0,.35),0 24px 50px rgba(0,0,0,.7);pointer-events:none}
+.screen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;background:radial-gradient(circle at 50% 20%,rgba(37,107,61,.94),rgba(4,21,11,.98) 74%);overflow-y:auto}
+.screen .big{font-size:88px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.screen h1{font-family:"Playfair Display",serif;font-size:44px;line-height:1.14;margin:16px 0 8px}
+.screen h1 span{background:linear-gradient(120deg,#ffe08a,#f2c14e,#ff9d2e,#ffe08a);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.screen p{color:#d9efdc;font-size:16px;line-height:1.65;max-width:430px}
+.rules{margin:20px 0;text-align:left;font-size:15.5px;line-height:2.1;color:#e6f5e8;background:rgba(255,255,255,.06);border:1.5px solid rgba(242,193,78,.5);border-radius:20px;padding:15px 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.rules b{color:#ffe08a}
+.btn{position:relative;overflow:hidden;border:none;background:linear-gradient(135deg,#ffe08a,#f2c14e,#e07b24);color:#1a1005;font-size:21px;font-weight:800;padding:18px 44px;border-radius:46px;cursor:pointer;box-shadow:0 18px 42px rgba(224,123,36,.48),inset 0 2px 0 rgba(255,255,255,.7);animation:pulse 1.9s ease-in-out infinite;margin:6px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn:after{content:"";position:absolute;top:0;left:-85%;width:48%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-22deg);animation:sweep 2.4s ease-in-out infinite}
+@keyframes sweep{0%{left:-85%}55%,100%{left:135%}}
+.ghost{background:rgba(255,255,255,.08);border:1px solid #7ee787;color:#c9f7cf;padding:15px 30px;border-radius:42px;font-size:16px;font-weight:700;cursor:pointer;margin:6px}
+#end{display:none}
+#finalScore{font-size:80px;font-weight:800;color:#ffe08a;line-height:1.05;text-shadow:0 7px 0 rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.65)}
+.prize{margin:16px 0;background:linear-gradient(160deg,#2b1c05,#171006);border:2px dashed #f2c14e;border-radius:22px;padding:19px 30px;font-size:16.5px;line-height:1.65;box-shadow:0 20px 42px rgba(0,0,0,.5)}
+.prize b{color:#ffe08a;font-size:25px;letter-spacing:2.5px}
+.barWrap{width:min(420px,88vw);height:14px;background:rgba(255,255,255,.13);border-radius:12px;overflow:hidden;margin:8px 0 4px;border:1px solid rgba(255,255,255,.18)}
+#prizeBar{height:100%;width:0;background:linear-gradient(90deg,#7ee787,#f2c14e,#e07b24);transition:width 1s ease}
+</style>
+</head>
+<body>
+<div id="field"><div class="rays"></div></div>
+<canvas id="trail"></canvas>
+<div class="topbar"><div class="logo">Taaza <span>Basket</span></div>
+<div class="coins">🪙 <span id="coins">0</span> sikke</div></div>
+<div class="hud">
+ <div><small>Score</small><b id="score">0</b></div>
+ <div><small>Level</small><b id="level">1</b></div>
+ <div><small>Combo</small><b id="combo">-</b></div>
+ <div><small>Jaan</small><b id="lives">❤️❤️❤️</b></div>
+</div>
+<div class="timebar"><div id="timefill"></div></div>
+<div id="fever"></div>
+<div class="flash" id="flash"></div>
+<div class="goldFlash" id="goldFlash"></div>
+<div id="count"></div>
+
+<div class="screen" id="start">
+ <div class="big">🔪🍅</div>
+ <h1>Sabzi Kaato,<br><span>Chhoot Jeeto!</span></h1>
+ <p>Ungli ghumao, sabzi kaato.<br>45 second. 100 number asaan nahi hai.</p>
+ <div class="rules">
+ 🍅 Taaza sabzi &nbsp;<b>+5</b><br>
+ ⭐ Sunehri sabzi &nbsp;<b>+30</b><br>
+ 🎃 Bada kaddu, 5 vaar &nbsp;<b>+40</b><br>
+ 🤢 Sadi sabzi kaati &nbsp;<b style="color:#ff6b6b">-25</b><br>
+ 💔 Sabzi giri, ek jaan gayi<br>
+ 🔥 8 combo pe <b>FEVER</b>, number dugne
+ </div>
+ <button class="btn" onclick="countdown()">Khel Shuru Karo</button>
+ <p style="margin-top:14px;font-size:14px;color:#9dbfa2" id="bestLine"></p>
+</div>
+
+<div class="screen" id="end">
+ <div class="big" id="endIcon">🏆</div>
+ <h1 id="endTitle">Khel Khatam!</h1>
+ <div id="finalScore">0</div>
+ <div class="barWrap"><div id="prizeBar"></div></div>
+ <p id="endLine"></p>
+ <div class="prize" id="prize"></div>
+ <button class="btn" onclick="countdown()">Phir Khelo</button>
+ <button class="ghost" onclick="shareScore()">Dost Ko Chunauti Do</button>
+ <a class="ghost" href="index.html" style="text-decoration:none">Dukaan Pe Jao</a>
+</div>
+
+<script>
+const VEG=[["🍅","#ef4444"],["🧅","#e9d5ff"],["🥕","#f97316"],["🥦","#22c55e"],
+["🫑","#16a34a"],["🥔","#d9a05b"],["🌶️","#dc2626"],["🍆","#7c3aed"],["🥒","#4ade80"]];
+let score,level,lives,combo,timeLeft,playing=false,fever=false;
+let spawnT,clockT,raf,audio,items=[],lastScore=0;
+let coins=+localStorage.getItem("tb_coins")||0;
+let best=+localStorage.getItem("tb_best")||0;
+const field=document.getElementById("field");
+const cv=document.getElementById("trail"),ctx=cv.getContext("2d");
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;}
+sizeCv();addEventListener("resize",sizeCv);
+document.getElementById("coins").textContent=coins;
+if(best)document.getElementById("bestLine").textContent="Tumhara sabse bada score: "+best;
+
+function tone(f1,f2,type,dur,vol){
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.connect(g);g.connect(audio.destination);o.type=type;
+ o.frequency.setValueAtTime(f1,audio.currentTime);
+ o.frequency.exponentialRampToValueAtTime(f2,audio.currentTime+dur);
+ g.gain.setValueAtTime(vol,audio.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur+.08);
+ o.start();o.stop(audio.currentTime+dur+.1);}catch(e){}
+}
+const S={
+ cut:()=>{tone(1200,300,"triangle",.1,.2);tone(2400,900,"sine",.07,.08);},
+ gold:()=>{tone(990,1480,"sine",.18,.22);setTimeout(()=>tone(1480,1980,"sine",.18,.18),90);},
+ bad:()=>tone(170,65,"sawtooth",.28,.24),
+ boss:()=>tone(300,140,"square",.12,.18),
+ fever:()=>{[660,880,1100,1320].forEach((f,i)=>setTimeout(()=>tone(f,f*1.4,"triangle",.16,.2),i*85));},
+ win:()=>{[660,880,1100,1480].forEach((f,i)=>setTimeout(()=>tone(f,f*1.3,"sine",.24,.22),i*130));},
+ count:()=>tone(700,700,"sine",.14,.2),
+ go:()=>tone(1180,1560,"triangle",.3,.26)
+};
+function hud(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("level").textContent=level;
+ document.getElementById("combo").textContent=combo>=3?"🔥x"+combo:"-";
+ document.getElementById("lives").textContent="❤️".repeat(Math.max(0,lives))||"💔";
+ document.getElementById("timefill").style.width=Math.max(0,timeLeft/45*100)+"%";
+ document.getElementById("fever").textContent=fever?"🔥 FEVER! NUMBER DUGNE 🔥":"";
+}
+function countdown(){
+ document.getElementById("start").style.display="none";
+ document.getElementById("end").style.display="none";
+ const c=document.getElementById("count");c.style.display="grid";
+ let n=3;c.textContent=n;S.count();
+ const t=setInterval(()=>{n--;
+  if(n>0){c.textContent=n;S.count();}
+  else if(n==0){c.textContent="Kaato!";c.style.fontSize="72px";S.go();}
+  else{clearInterval(t);c.style.display="none";c.style.fontSize="130px";startGame();}
+ },650);
+}
+function startGame(){
+ score=0;level=1;lives=3;combo=0;timeLeft=45;playing=true;fever=false;items=[];
+ field.querySelectorAll(".veg,.half,.drop,.pop").forEach(e=>e.remove());
+ hud();clearInterval(spawnT);clearInterval(clockT);cancelAnimationFrame(raf);
+ spawnT=setInterval(spawn,900);
+ clockT=setInterval(tick,1000);
+ spawn();loop();
+}
+function tick(){
+ if(!playing)return;timeLeft--;
+ const nl=timeLeft>36?1:timeLeft>27?2:timeLeft>18?3:timeLeft>9?4:5;
+ if(nl!=level){level=nl;S.gold();
+  clearInterval(spawnT);spawnT=setInterval(spawn,Math.max(400,900-level*115));
+  popText(innerWidth/2-60,150,"LEVEL "+level+"!",false,true);}
+ hud();if(timeLeft<=0)finish();
+}
+function spawn(){
+ if(!playing)return;
+ const roll=Math.random();
+ const kind=roll<.06?"gold":roll<.11?"boss":roll<.30?"bad":"good";
+ const v=VEG[Math.floor(Math.random()*VEG.length)];
+ const el=document.createElement("div");
+ el.className="veg"+(kind=="gold"?" gold":kind=="boss"?" boss":"");
+ el.textContent=kind=="gold"?"⭐":kind=="boss"?"🎃":kind=="bad"?"🤢":v[0];
+ const size=kind=="boss"?118:kind=="gold"?72:62;
+ el.style.fontSize=size+"px";
+ field.appendChild(el);
+ const it={el,kind,color:kind=="bad"?"#84cc16":v[1],size,
+  x:30+Math.random()*(innerWidth-110),y:innerHeight+70,
+  vx:(Math.random()-.5)*2.2,
+  vy:-(11.5+level*.9+Math.random()*2.4)*(kind=="boss"?.78:1),
+  rot:Math.random()*40-20,vr:(Math.random()-.5)*5,
+  hp:kind=="boss"?5:1,dead:false,touched:false};
+ items.push(it);
+ if(level>=3&&Math.random()<.45)setTimeout(spawn,180);
+}
+function loop(){
+ if(!playing)return;
+ const g=.34;
+ items=items.filter(it=>{
+  if(it.dead){it.el.remove();return false;}
+  it.vy+=g;it.x+=it.vx;it.y+=it.vy;it.rot+=it.vr;
+  if(it.x<0||it.x>innerWidth-it.size)it.vx*=-1;
+  it.el.style.transform=`translate(${it.x}px,${it.y}px) rotate(${it.rot}deg)`;
+  it.el.style.left="0";it.el.style.top="0";
+  if(it.y>innerHeight+90&&it.vy>0){
+   it.el.remove();
+   if(it.kind!="bad"&&it.kind!="boss"){
+    lives--;combo=0;fever=false;S.bad();hud();
+    if(navigator.vibrate)navigator.vibrate([90,60,90]);
+    if(lives<=0)finish();
+   }
+   return false;
+  }
+  return true;
+ });
+ raf=requestAnimationFrame(loop);
+}
+function halves(x,y,emoji,size){
+ [-1,1].forEach(s=>{
+  const h=document.createElement("div");h.className="half";
+  h.textContent=emoji;h.style.fontSize=size+"px";
+  h.style.left=x+"px";h.style.top=y+"px";
+  h.style.clipPath=s<0?"inset(0 50% 0 0)":"inset(0 0 0 50%)";
+  h.style.setProperty("--x",(s*95)+"px");
+  h.style.setProperty("--y","130px");
+  h.style.setProperty("--r",(s*200)+"deg");
+  field.appendChild(h);setTimeout(()=>h.remove(),750);
+ });
+}
+function juice(x,y,color){
+ for(let i=0;i<10;i++){
+  const d=document.createElement("div");d.className="drop";
+  d.style.background=color;d.style.left=x+"px";d.style.top=y+"px";
+  d.style.boxShadow="0 0 10px "+color;
+  d.style.setProperty("--x",(Math.random()*220-110)+"px");
+  d.style.setProperty("--y",(Math.random()*190-70)+"px");
+  field.appendChild(d);setTimeout(()=>d.remove(),700);
+ }
+}
+function popText(x,y,text,bad,big){
+ const p=document.createElement("div");
+ p.className="pop"+(bad?" bad":"")+(big?" big":"");
+ p.textContent=text;p.style.left=x+"px";p.style.top=y+"px";
+ field.appendChild(p);setTimeout(()=>p.remove(),900);
+}
+function cutItem(it){
+ if(it.dead)return;
+ const cx=it.x+it.size/2,cy=it.y+it.size/2;
+ if(it.kind=="boss"){
+  it.hp--;S.boss();juice(cx,cy,"#f97316");
+  it.el.style.transform+=` scale(${1-(5-it.hp)*.09})`;
+  popText(cx-20,cy-50,it.hp>0?it.hp+" aur!":"+40",false,it.hp==0);
+  if(navigator.vibrate)navigator.vibrate(45);
+  if(it.hp>0)return;
+  it.dead=true;halves(it.x,it.y,"🎃",it.size);
+  combo++;let pts=fever?80:40;score+=pts;S.gold();
+ }else if(it.kind=="bad"){
+  it.dead=true;halves(it.x,it.y,"🤢",it.size);juice(cx,cy,it.color);
+  score=Math.max(0,score-25);combo=0;fever=false;S.bad();
+  popText(cx-24,cy-46,"-25",true);
+  const f=document.getElementById("flash");f.style.opacity=1;
+  setTimeout(()=>f.style.opacity=0,160);
+  if(navigator.vibrate)navigator.vibrate(170);
+ }else{
+  it.dead=true;halves(it.x,it.y,it.el.textContent,it.size);juice(cx,cy,it.color);
+  combo++;
+  let pts=it.kind=="gold"?30:5;
+  if(fever)pts*=2;
+  score+=pts;
+  if(it.kind=="gold"){S.gold();
+   const f=document.getElementById("goldFlash");f.style.opacity=1;
+   setTimeout(()=>f.style.opacity=0,220);}
+  else S.cut();
+  popText(cx-20,cy-46,"+"+pts+(fever?" 🔥":""),false,it.kind=="gold");
+  if(navigator.vibrate)navigator.vibrate(28);
+ }
+ if(combo==8&&!fever){fever=true;S.fever();
+  popText(innerWidth/2-90,190,"🔥 FEVER! 🔥",false,true);
+  setTimeout(()=>{fever=false;hud();},6000);}
+ hud();
+}
+let trailPts=[],lastPt=null;
+function pointerAt(x,y){
+ trailPts.push({x,y,t:Date.now()});
+ if(lastPt){
+  items.forEach(it=>{
+   if(it.dead)return;
+   const cx=it.x+it.size/2,cy=it.y+it.size/2;
+   const d=Math.hypot(cx-x,cy-y);
+   if(d<it.size*.62){
+    if(it.kind=="boss"){
+     if(!it.touched){it.touched=true;cutItem(it);
+      setTimeout(()=>it.touched=false,260);}
+    }else cutItem(it);
+   }
+  });
+ }
+ lastPt={x,y};
+}
+addEventListener("pointerdown",e=>{lastPt=null;pointerAt(e.clientX,e.clientY);});
+addEventListener("pointermove",e=>{if(e.buttons||e.pointerType=="touch")pointerAt(e.clientX,e.clientY);});
+addEventListener("pointerup",()=>lastPt=null);
+(function drawTrail(){
+ ctx.clearRect(0,0,cv.width,cv.height);
+ const now=Date.now();
+ trailPts=trailPts.filter(p=>now-p.t<130);
+ if(trailPts.length>1){
+  ctx.lineCap="round";ctx.lineJoin="round";
+  for(let i=1;i<trailPts.length;i++){
+   const a=trailPts[i-1],b=trailPts[i],k=i/trailPts.length;
+   ctx.strokeStyle=`rgba(255,224,138,${k*.95})`;
+   ctx.lineWidth=2+k*9;
+   ctx.shadowColor="#f2c14e";ctx.shadowBlur=16;
+   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  }
+ }
+ requestAnimationFrame(drawTrail);
+})();
+function finish(){
+ if(!playing)return;playing=false;
+ clearInterval(spawnT);clearInterval(clockT);cancelAnimationFrame(raf);
+ items.forEach(it=>it.el.remove());items=[];
+ lastScore=score;coins+=score;
+ localStorage.setItem("tb_coins",coins);
+ document.getElementById("coins").textContent=coins;
+ if(score>best){best=score;localStorage.setItem("tb_best",best);}
+ let icon,title,line,prize,next;
+ if(score>=300){icon="👑";title="Khiladi Ho Tum!";
+  line="300 paar! Ye sabke bas ka nahi.";next=300;
+  prize="Tumhari chhoot <b>₹50</b><br>Code: <b>KHAAS50</b><br><small>Order pe ye code batao</small>";}
+ else if(score>=200){icon="🏆";title="Bahut Badhiya!";
+  line="200 paar! Haath sach me tez hai.";next=300;
+  prize="Tumhari chhoot <b>Muft Delivery</b><br>Code: <b>FREEDEL</b><br><small>Agli chhoot 300 pe</small>";}
+ else if(score>=100){icon="🎉";title="Jeet Gaye!";
+  line="100 paar! Mehnat rang layi.";next=200;
+  prize="Tumhari chhoot <b>₹20</b><br>Code: <b>KAATO20</b><br><small>Agli chhoot 200 pe</small>";}
+ else{icon="🔪";title="Thoda Aur!";next=100;
+  line="100 pe ₹20 chhoot milegi. Sirf "+(100-score)+" number bache the.";
+  prize="Chhoot <b>100 number</b> pe milegi<br><small>Phir khelo, is baar hoga</small>";}
+ document.getElementById("endIcon").textContent=icon;
+ document.getElementById("endTitle").textContent=title;
+ document.getElementById("finalScore").textContent=score;
+ document.getElementById("endLine").textContent=
+  line+" Sikke jude: "+score+". Kul sikke: "+coins+". Sabse bada score: "+best;
+ document.getElementById("prize").innerHTML=prize;
+ document.getElementById("end").style.display="flex";
+ requestAnimationFrame(()=>document.getElementById("prizeBar").style.width=
+  Math.min(100,score/next*100)+"%");
+ if(score>=100)S.win();else S.bad();
+}
+function shareScore(){
+ const text="Maine Taaza Basket ke Sabzi Kaato game me "+lastScore+" number banaye! Mera score tod ke dikha.";
+ if(navigator.share)navigator.share({title:"Sabzi Kaato",text:text,url:location.href});
+ else window.open("https://wa.me/?text="+encodeURIComponent(text+" "+location.href));
+}
+</script>
+</body>
+</html>
