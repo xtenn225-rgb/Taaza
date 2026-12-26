@@ -8,62 +8,74 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:#000;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
-#scene{position:fixed;inset:0;overflow:hidden;background:#000;cursor:pointer;perspective:900px}
-#world{position:absolute;inset:-5%;will-change:transform,filter;animation:dolly 15s cubic-bezier(.22,.61,.28,1) forwards;transform-style:preserve-3d}
-@keyframes dolly{
-0%{transform:scale(1.4) translateY(3.2%);filter:blur(17px) brightness(.28) saturate(.5)}
-15%{filter:blur(10px) brightness(.5) saturate(.75)}
-32%{filter:blur(4px) brightness(.8) saturate(1)}
-50%,100%{transform:scale(1.05) translateY(0);filter:blur(0) brightness(1.04) saturate(1.16) contrast(1.05)}}
+#scene{position:fixed;inset:0;overflow:hidden;background:#000;cursor:pointer}
+#world{position:absolute;inset:-6% -4%;will-change:transform,filter;animation:reveal 30s cubic-bezier(.22,.61,.28,1) forwards}
+@keyframes reveal{
+0%{transform:translateY(-35%) scale(1.23);filter:brightness(.2) saturate(.55)}
+13%{transform:translateY(-21%) scale(1.17);filter:brightness(.4) saturate(.78)}
+29%{transform:translateY(-6%) scale(1.09);filter:brightness(.72) saturate(.94)}
+45%,100%{transform:translateY(0) scale(1.045);filter:brightness(1) saturate(1.05) contrast(1.03)}}
 .layer{position:absolute;inset:0;will-change:transform}
 .layer img{width:100%;height:100%;object-fit:cover;display:block}
-#lBase{z-index:1}
 #lBuild{z-index:2;clip-path:inset(0 0 70% 0);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
-#lBoard{z-index:3;clip-path:inset(15% 0 60% 0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);filter:saturate(1.25) brightness(1.08)}
+#lBoard{z-index:3;clip-path:inset(15% 0 60% 0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 80%,transparent)}
 #lCrate{z-index:4;clip-path:inset(52% 0 16% 0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 20%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent,#000 20%,#000 84%,transparent)}
-#lFloor{z-index:5;clip-path:inset(79% 0 0 0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%);filter:brightness(1.07) saturate(1.18)}
-#grade{position:absolute;inset:0;z-index:6;background:linear-gradient(180deg,rgba(8,20,38,.36),transparent 34%,transparent 60%,rgba(0,0,0,.45));mix-blend-mode:multiply;pointer-events:none}
-#vig{position:absolute;inset:0;z-index:8;background:radial-gradient(ellipse at 50% 46%,transparent 47%,rgba(0,0,0,.82) 100%);pointer-events:none}
-#neon{position:absolute;left:3%;right:3%;top:15%;height:18%;z-index:7;background:radial-gradient(ellipse,rgba(74,222,128,.38),rgba(250,204,21,.16) 55%,transparent 76%);mix-blend-mode:screen;filter:blur(7px);opacity:0;animation:neonOn 15s linear forwards;pointer-events:none}
-@keyframes neonOn{0%,14%{opacity:0}16%{opacity:.95}18%{opacity:.08}21%{opacity:1}24%{opacity:.22}28%,68%{opacity:.9}72%{opacity:.36}76%,100%{opacity:.94}}
-#puddle{position:absolute;left:0;right:0;bottom:0;height:19vh;z-index:7;background:linear-gradient(100deg,transparent 23%,rgba(74,222,128,.22) 45%,rgba(253,224,71,.26) 56%,transparent 80%);background-size:230% 100%;mix-blend-mode:screen;animation:shimmer 3.8s ease-in-out infinite alternate;pointer-events:none}
-@keyframes shimmer{from{background-position:175% 0;opacity:.5}to{background-position:18% 0;opacity:1}}
-#fog{position:absolute;left:-28%;right:-28%;bottom:-3vh;height:24vh;z-index:9;background:radial-gradient(ellipse,rgba(214,240,230,.23),transparent 66%);filter:blur(11px);animation:fogMove 8.5s ease-in-out infinite alternate;pointer-events:none}
+#lFloor{z-index:5;clip-path:inset(79% 0 0 0);-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%);mask-image:linear-gradient(180deg,transparent,#000 30%)}
+#reflect{position:absolute;left:0;right:0;bottom:0;height:35vh;z-index:6;overflow:hidden;opacity:.88;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 42%);mask-image:linear-gradient(180deg,transparent,#000 42%)}
+#reflect img{width:100%;height:100vh;object-fit:cover;transform:scaleY(-1) translateY(-58%);filter:blur(3px) brightness(.78) saturate(1.2);animation:water 2.8s ease-in-out infinite alternate}
+@keyframes water{from{transform:scaleY(-1) translateY(-58%) skewX(-1.3deg)}to{transform:scaleY(-1) translateY(-58%) skewX(1.3deg)}}
+#dark{position:absolute;inset:0;z-index:7;background:#000;pointer-events:none;animation:darkOut 9.5s ease forwards}
+@keyframes darkOut{0%{opacity:.9}40%{opacity:.56}75%{opacity:.18}100%{opacity:0}}
+.glow{position:absolute;z-index:8;border-radius:50%;mix-blend-mode:screen;filter:blur(9px);opacity:0;pointer-events:none}
+#gWin{left:13%;top:4%;width:68px;height:68px;background:radial-gradient(circle,rgba(255,214,120,.95),transparent 68%);animation:lightOn 1.4s ease 2.2s forwards}
+#gWin2{right:11%;top:7%;width:58px;height:58px;background:radial-gradient(circle,rgba(255,214,120,.9),transparent 68%);animation:lightOn 1.4s ease 3.4s forwards}
+#gWin3{left:44%;top:2%;width:50px;height:50px;background:radial-gradient(circle,rgba(255,230,170,.85),transparent 68%);animation:lightOn 1.4s ease 4.4s forwards}
+#gBoard{left:3%;right:3%;top:15%;height:18%;background:radial-gradient(ellipse,rgba(74,222,128,.4),rgba(250,204,21,.16) 55%,transparent 76%);animation:neonOn 30s linear forwards}
+@keyframes lightOn{to{opacity:1}}
+@keyframes neonOn{0%,15%{opacity:0}17%{opacity:.95}19%{opacity:.08}22%{opacity:1}25%{opacity:.22}29%,72%{opacity:.9}76%{opacity:.38}80%,100%{opacity:.94}}
+#gShop{left:8%;right:8%;top:36%;height:26%;background:radial-gradient(ellipse,rgba(255,224,150,.34),transparent 72%);animation:lightOn 2s ease 6.2s forwards}
+#gJuice{right:2%;top:52%;width:46%;height:24%;background:radial-gradient(ellipse,rgba(253,186,116,.42),transparent 72%);animation:lightOn 2s ease 7.6s forwards}
+#vig{position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(0,0,0,.8) 100%);pointer-events:none}
+#grain{position:absolute;inset:-60px;z-index:16;opacity:.06;pointer-events:none;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);animation:grain .45s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-18px,12px)}50%{transform:translate(14px,-16px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
+#fog{position:absolute;left:-28%;right:-28%;bottom:-3vh;height:23vh;z-index:10;background:radial-gradient(ellipse,rgba(214,240,230,.2),transparent 66%);filter:blur(11px);animation:fogMove 8.5s ease-in-out infinite alternate;pointer-events:none}
 @keyframes fogMove{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
-#rain{position:absolute;inset:0;z-index:10;pointer-events:none}
-#lens{position:absolute;inset:0;z-index:12;pointer-events:none;opacity:.92;transition:opacity 6s ease}
-.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.92),rgba(180,220,255,.16) 55%,transparent 72%)}
-.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px rgba(255,255,255,.85);z-index:6;animation:tw 1.7s ease-in-out infinite alternate}
+#rain{position:absolute;inset:0;z-index:11;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px rgba(255,255,255,.85);z-index:7;animation:tw 1.7s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.16}to{opacity:1}}
-#shoot{position:absolute;top:5%;left:87%;width:185px;height:3px;border-radius:99px;background:linear-gradient(90deg,#fff,transparent);opacity:0;z-index:9;filter:drop-shadow(0 0 11px #fff)}
+.winLight{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 13px 5px rgba(255,220,120,.8);z-index:8;opacity:0;animation:winTw 2.4s ease-in-out infinite alternate}
+@keyframes winTw{from{opacity:.25}to{opacity:1}}
+#shoot{position:absolute;top:5%;left:87%;width:190px;height:3px;border-radius:99px;background:linear-gradient(90deg,#fff,transparent);opacity:0;z-index:10;filter:drop-shadow(0 0 11px #fff)}
 #shoot.go{animation:shoot 1.9s ease-out forwards}
-@keyframes shoot{0%{opacity:0;transform:rotate(148deg)}12%{opacity:1}100%{opacity:0;transform:translate(-65vw,32vh) rotate(148deg)}}
-.leaf{position:absolute;top:-46px;z-index:13;width:19px;height:11px;border-radius:100% 4px 100% 4px;background:linear-gradient(135deg,#4ade80,#166534);box-shadow:0 7px 8px rgba(0,0,0,.55);will-change:transform;opacity:.94}
-#mangoWrap{position:absolute;left:0;top:0;z-index:14;opacity:0;will-change:transform}
-#mango{position:relative;width:34px;height:40px;border-radius:52% 48% 55% 45%/58% 58% 42% 42%;background:radial-gradient(circle at 32% 24%,#fef3c7,#fbbf24 34%,#f59e0b 62%,#b45309 100%);box-shadow:inset -7px -9px 14px rgba(120,53,15,.55),inset 5px 7px 10px rgba(255,255,255,.35)}
-#mango:before{content:"";position:absolute;left:16px;top:-5px;width:4px;height:9px;border-radius:99px;background:#365314;transform:rotate(18deg)}
-#mangoShadow{position:absolute;left:2px;top:39px;width:32px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.72),transparent 70%);filter:blur(2px)}
-#mangoReflect{position:absolute;left:4px;top:45px;width:27px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(245,158,11,.44),transparent 70%);filter:blur(4px)}
-.ripple{position:absolute;z-index:9;border:2px solid rgba(190,230,255,.62);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(.18);animation:rip 1.6s ease-out forwards}
+@keyframes shoot{0%{opacity:0;transform:rotate(148deg)}12%{opacity:1}100%{opacity:0;transform:translate(-66vw,33vh) rotate(148deg)}}
+.windLine{position:absolute;left:-36vw;width:34vw;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(220,255,235,.75),transparent);z-index:10;opacity:0;pointer-events:none}
+.windLine.go{animation:windGo 2.6s ease-in-out forwards}
+@keyframes windGo{0%{opacity:0;transform:translateX(0)}25%{opacity:.85}100%{opacity:0;transform:translateX(150vw)}}
+.leaf{position:absolute;top:-46px;z-index:13;width:19px;height:11px;border-radius:100% 4px 100% 4px;background:linear-gradient(135deg,#86efac,#166534);box-shadow:0 7px 8px rgba(0,0,0,.55);will-change:transform;opacity:.95}
+.petal{position:absolute;top:-40px;z-index:13;width:13px;height:10px;border-radius:100% 6px 100% 6px;background:linear-gradient(135deg,#fbcfe8,#f472b6);box-shadow:0 6px 7px rgba(0,0,0,.45);will-change:transform;opacity:.9}
+.spark{position:absolute;bottom:10vh;width:5px;height:5px;border-radius:50%;background:#fde68a;box-shadow:0 0 12px 3px rgba(253,224,71,.85);z-index:12;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(24px);opacity:0}22%{opacity:1}100%{transform:translateY(-46vh);opacity:0}}
+.fruitWrap{position:absolute;left:0;top:0;z-index:14;opacity:0;will-change:transform}
+.fruit{position:relative;border-radius:52% 48% 55% 45%/58% 58% 42% 42%;box-shadow:inset -7px -9px 14px rgba(0,0,0,.35),inset 5px 7px 10px rgba(255,255,255,.35)}
+.fruit:before{content:"";position:absolute;left:46%;top:-5px;width:4px;height:9px;border-radius:99px;background:#365314;transform:rotate(18deg)}
+.fShadow{position:absolute;left:2px;width:32px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.72),transparent 70%);filter:blur(2px)}
+.fReflect{position:absolute;left:4px;width:27px;height:22px;border-radius:50%;filter:blur(4px)}
+.ripple{position:absolute;z-index:10;border:2px solid rgba(190,230,255,.62);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(.18);animation:rip 1.6s ease-out forwards}
 @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 #flash{position:fixed;inset:0;background:#dbeafe;opacity:0;pointer-events:none;z-index:24}
 #flash.go{animation:flash .85s ease-out}
-@keyframes flash{0%{opacity:0}10%{opacity:.92}24%{opacity:.14}38%{opacity:.66}100%{opacity:0}}
-.bar{position:fixed;left:0;right:0;height:11vh;background:#000;z-index:26;transition:height 8.5s cubic-bezier(.6,0,.2,1)}
-#barT{top:0}#barB{bottom:0}
-body.open .bar{height:0}
-#welcome{position:absolute;left:50%;bottom:8.5vh;transform:translateX(-50%) translateY(40px);width:90vw;max-width:470px;text-align:center;z-index:18;opacity:0;filter:blur(15px);transition:all 2s cubic-bezier(.16,1,.3,1);pointer-events:none}
-#welcome.show{opacity:1;transform:translateX(-50%);filter:blur(0);pointer-events:auto}
-#welcome .small{font-family:Arial,sans-serif;letter-spacing:7px;font-size:12px;font-weight:700;color:#bbf7d0;text-transform:uppercase;text-shadow:0 2px 12px #000}
-#welcome h1{margin-top:8px;font-size:clamp(37px,9.5vw,60px);font-weight:500;line-height:1.08;text-shadow:0 0 19px rgba(34,197,94,.85),0 5px 25px #000}
-#welcome h1 span{background:linear-gradient(100deg,#fde68a,#facc15,#fff7cc,#eab308,#fde68a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3.4s linear infinite;filter:drop-shadow(0 0 18px rgba(250,204,21,.68))}
+@keyframes flash{0%{opacity:0}10%{opacity:.9}24%{opacity:.14}38%{opacity:.64}100%{opacity:0}}
+#welcome{position:absolute;left:50%;top:50%;transform:translate(-50%,-42%) scale(.95);width:92vw;max-width:490px;text-align:center;z-index:18;opacity:0;filter:blur(16px);transition:all 2.3s cubic-bezier(.16,1,.3,1);pointer-events:none;padding:32px 18px 27px;border-radius:32px;background:radial-gradient(ellipse,rgba(0,0,0,.54),rgba(0,0,0,.18) 68%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#welcome.show{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0);pointer-events:auto;animation:breath 3.6s ease-in-out 2.4s infinite}
+@keyframes breath{0%,100%{box-shadow:0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 54px rgba(250,204,21,.22)}}
+#welcome .small{font-family:Arial,sans-serif;letter-spacing:8px;font-size:13px;font-weight:700;color:#bbf7d0;text-transform:uppercase;text-shadow:0 2px 14px #000}
+#welcome h1{margin-top:10px;font-size:clamp(41px,10.5vw,65px);font-weight:500;line-height:1.08;text-shadow:0 0 23px rgba(34,197,94,.9),0 6px 29px #000}
+#welcome h1 span{background:linear-gradient(100deg,#fde68a,#facc15,#fff7cc,#eab308,#fde68a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3.4s linear infinite;filter:drop-shadow(0 0 21px rgba(250,204,21,.72))}
 @keyframes gold{to{background-position:220% 0}}
-#line{height:2px;width:0;margin:16px auto 0;background:linear-gradient(90deg,transparent,#facc15,#22c55e,transparent);transition:width 2.1s ease .55s}
-#welcome.show #line{width:74%}
-#welcome p{margin-top:13px;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ecfdf5;text-shadow:0 2px 13px #000;animation:pulse 1.35s ease-in-out infinite alternate}
+#line{height:2px;width:0;margin:18px auto 0;background:linear-gradient(90deg,transparent,#facc15,#22c55e,transparent);transition:width 2.2s ease .6s}
+#welcome.show #line{width:76%}
+#welcome p{margin-top:15px;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ecfdf5;text-shadow:0 2px 14px #000;animation:pulse 1.35s ease-in-out infinite alternate}
 @keyframes pulse{from{opacity:.55}to{opacity:1}}
-#barWrap{position:absolute;left:50%;bottom:4.6vh;transform:translateX(-50%);width:46vw;max-width:240px;height:5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;z-index:18;opacity:0;transition:opacity 1s}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#fde047)}
 #skip{position:absolute;top:16px;right:16px;z-index:30;display:flex;align-items:center;gap:7px;background:rgba(10,25,18,.42);color:#fef9c3;border:1px solid rgba(253,224,71,.65);padding:10px 18px;border-radius:99px;font-family:Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);animation:skipIn 1.2s ease .8s both}
 @keyframes skipIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 #skip:active{transform:scale(.94)}
@@ -73,38 +85,46 @@ body.open .bar{height:0}
 <body>
 <div id="scene">
 <div id="world">
-<div class="layer" id="lBase"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
+<div class="layer"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
 <div class="layer" id="lBuild"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
 <div class="layer" id="lBoard"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
 <div class="layer" id="lCrate"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
 <div class="layer" id="lFloor"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
 </div>
-<div id="grade"></div><div id="neon"></div><div id="puddle"></div><div id="vig"></div><div id="fog"></div>
-<div id="shoot"></div><canvas id="rain"></canvas><div id="lens"></div>
-<div id="mangoWrap"><div id="mango"></div><div id="mangoShadow"></div><div id="mangoReflect"></div></div>
+<div id="reflect"><img src="IMG-20261226-WA3573.jpg" alt=""></div>
+<div id="dark"></div>
+<div class="glow" id="gWin"></div><div class="glow" id="gWin2"></div><div class="glow" id="gWin3"></div>
+<div class="glow" id="gBoard"></div><div class="glow" id="gShop"></div><div class="glow" id="gJuice"></div>
+<div id="vig"></div><div id="fog"></div>
+<div id="shoot"></div><canvas id="rain"></canvas><div id="grain"></div>
 <button id="skip">Skip <span>➜</span></button>
 <div id="welcome">
 <div class="small">Welcome to</div>
 <h1><span>Taaza Basket</span></h1>
 <div id="line"></div>
-<p>Fresh Sabzi &nbsp;•&nbsp; Fresh Juice<br>👆 Click karo, dukaan khulegi</p>
+<p>Fresh Sabzi &nbsp;•&nbsp; Fresh Juice<br>👆 Yahan tap karo, dukaan khulegi</p>
 </div>
-<div id="barWrap"><div id="fill"></div></div>
 </div>
-<div class="bar" id="barT"></div><div class="bar" id="barB"></div>
 <div id="flash"></div>
 <div id="hint">🔊 Sound ke liye screen chhuo</div>
 <script>
 const scene=document.getElementById("scene"),welcome=document.getElementById("welcome");
 let opened=false,audio=null,master=null;
 function go(){if(opened)return;opened=true;location.href="dukaan.html"}
-welcome.onclick=go;
+function thankYou(){if(opened)return;
+try{let u=new SpeechSynthesisUtterance("Thank you! Welcome to Taaza Basket.");
+u.lang="en-IN";u.rate=.92;u.pitch=1.25;
+let vs=speechSynthesis.getVoices();
+let v=vs.find(x=>/female|woman|zira|veena|priya|heera|google.*english.*india/i.test(x.name))||vs.find(x=>x.lang&&x.lang.startsWith("en-IN"))||vs[0];
+if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+setTimeout(go,2100)}
+welcome.onclick=thankYou;
 document.getElementById("skip").onclick=e=>{e.stopPropagation();go()};
+if(window.speechSynthesis)speechSynthesis.getVoices();
 const layers=[["lBuild",3],["lBoard",6],["lCrate",11],["lFloor",17]].map(a=>[document.getElementById(a[0]),a[1]]);
 let tx=0,ty=0,cx=0,cy=0,t0=performance.now();
 function parallax(now){let t=(now-t0)/1000;
-let driftX=Math.sin(t*.45)*.35,driftY=Math.cos(t*.38)*.22;
-cx+=((tx+driftX)-cx)*.045;cy+=((ty+driftY)-cy)*.045;
+cx+=((tx+Math.sin(t*.45)*.32)-cx)*.045;cy+=((ty+Math.cos(t*.38)*.2)-cy)*.045;
 layers.forEach(L=>{L[0].style.transform=`translate(${-cx*L[1]}px,${-cy*L[1]*.62}px) scale(1.015)`});
 requestAnimationFrame(parallax)}
 requestAnimationFrame(parallax);
@@ -114,47 +134,56 @@ function noiseBuf(s){let l=audio.sampleRate*s,b=audio.createBuffer(1,l,audio.sam
 function soundOn(){if(audio)return;audio=new(window.AudioContext||window.webkitAudioContext)();
 master=audio.createGain();master.gain.value=.9;master.connect(audio.destination);
 document.getElementById("hint").style.display="none";
-let s=audio.createBufferSource();s.buffer=noiseBuf(2);s.loop=true;let f=audio.createBiquadFilter();f.type="lowpass";f.frequency.value=1250;let g=audio.createGain();g.gain.value=.036;s.connect(f).connect(g).connect(master);s.start();
+let s=audio.createBufferSource();s.buffer=noiseBuf(2);s.loop=true;let f=audio.createBiquadFilter();f.type="lowpass";f.frequency.value=1250;let g=audio.createGain();g.gain.value=.034;s.connect(f).connect(g).connect(master);s.start();
 let w=audio.createBufferSource();w.buffer=noiseBuf(3);w.loop=true;let wf=audio.createBiquadFilter();wf.type="bandpass";wf.frequency.value=460;wf.Q.value=.7;let wg=audio.createGain();wg.gain.value=.012;w.connect(wf).connect(wg).connect(master);w.start();
-let lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=.14;lg.gain.value=.009;lfo.connect(lg).connect(wg.gain);lfo.start();
-[261.6,329.6,392].forEach(fr=>{let o=audio.createOscillator(),g2=audio.createGain();o.type="sine";o.frequency.value=fr;g2.gain.value=.012;o.connect(g2).connect(master);o.start()})}
+let lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=.13;lg.gain.value=.009;lfo.connect(lg).connect(wg.gain);lfo.start();
+[261.6,329.6,392].forEach(fr=>{let o=audio.createOscillator(),g2=audio.createGain();o.type="sine";o.frequency.value=fr;g2.gain.value=.011;o.connect(g2).connect(master);o.start()})}
 addEventListener("pointerdown",soundOn);
-function thunder(){if(!audio)return;let s=audio.createBufferSource();s.buffer=noiseBuf(2.8);let f=audio.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(390,audio.currentTime);f.frequency.exponentialRampToValueAtTime(46,audio.currentTime+2.4);let g=audio.createGain();g.gain.setValueAtTime(.55,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+2.7);s.connect(f).connect(g).connect(master);s.start()}
+function thunder(){if(!audio)return;let s=audio.createBufferSource();s.buffer=noiseBuf(2.8);let f=audio.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(390,audio.currentTime);f.frequency.exponentialRampToValueAtTime(46,audio.currentTime+2.4);let g=audio.createGain();g.gain.setValueAtTime(.52,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+2.7);s.connect(f).connect(g).connect(master);s.start()}
 function tone(fr,d,v,w){if(!audio)return;let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+(w||0);o.type="sine";o.frequency.value=fr;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d)}
 function lightning(){let fl=document.getElementById("flash");fl.classList.remove("go");void fl.offsetWidth;fl.classList.add("go");setTimeout(thunder,450);if(navigator.vibrate)navigator.vibrate([35,55,85])}
-const lens=document.getElementById("lens");
-for(let i=0;i<54;i++){let d=document.createElement("div");d.className="drop";let s=5+Math.random()*24;d.style.width=d.style.height=s+"px";d.style.left=Math.random()*100+"vw";d.style.top=Math.random()*100+"vh";lens.appendChild(d)}
-setTimeout(()=>lens.style.opacity=.09,3000);
-for(let i=0;i<38;i++){let s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*16+"vh";s.style.animationDelay=Math.random()*1.7+"s";scene.appendChild(s)}
+for(let i=0;i<40;i++){let s=document.createElement("div");s.className="star";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*16+"vh";s.style.animationDelay=Math.random()*1.7+"s";scene.appendChild(s)}
+[[10,13],[24,9],[38,15],[63,11],[78,16],[90,9],[52,18],[70,6]].forEach((p,i)=>{let e=document.createElement("div");e.className="winLight";e.style.left=p[0]+"vw";e.style.top=p[1]+"vh";e.style.animationDelay=(2+i*.7)+"s";scene.appendChild(e)});
 function rain(){let cv=document.getElementById("rain"),ctx=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;let dr=[];
-for(let i=0;i<185;i++)dr.push({x:Math.random()*cv.width,y:Math.random()*cv.height,l:11+Math.random()*20,s:11+Math.random()*14});
-(function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle="rgba(190,225,255,.47)";ctx.lineWidth=1.15;ctx.beginPath();
+for(let i=0;i<170;i++)dr.push({x:Math.random()*cv.width,y:Math.random()*cv.height,l:11+Math.random()*19,s:11+Math.random()*13});
+(function draw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle="rgba(190,225,255,.44)";ctx.lineWidth=1.1;ctx.beginPath();
 dr.forEach(d=>{ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-3,d.y+d.l);d.y+=d.s;d.x-=1.7;if(d.y>cv.height){d.y=-30;d.x=Math.random()*(cv.width+80)}});
 ctx.stroke();requestAnimationFrame(draw)})()}
 rain();
-function ripple(x,y,big){let r=document.createElement("div");r.className="ripple";let s=big?102:47;r.style.width=s+"px";r.style.height=s*.34+"px";r.style.left=x+"px";r.style.top=y+"px";scene.appendChild(r);setTimeout(()=>r.remove(),1700)}
+function ripple(x,y,big){let r=document.createElement("div");r.className="ripple";let s=big?104:47;r.style.width=s+"px";r.style.height=s*.34+"px";r.style.left=x+"px";r.style.top=y+"px";scene.appendChild(r);setTimeout(()=>r.remove(),1700)}
 setInterval(()=>ripple(Math.random()*innerWidth,innerHeight*(.865+Math.random()*.105),false),430);
-function leaves(){for(let i=0;i<30;i++){let e=document.createElement("div");e.className="leaf";e.style.left=(Math.random()*66)+"vw";scene.appendChild(e);
-let y=-60-Math.random()*500,x=0,sp=1.05+Math.random()*1.9,sw=Math.random()*6,sc=.7+Math.random()*.8;
-(function fall(){y+=sp;x+=1.3;sw+=.045;e.style.transform=`translate(${x+Math.sin(sw)*45}px,${y}px) rotate(${sw*62}deg) scale(${sc})`;
-if(y>innerHeight+70){y=-70;x=-55}requestAnimationFrame(fall)})()}}
-function mangoFall(){let m=document.getElementById("mangoWrap");m.style.opacity=1;
-let x=innerWidth*.16,y=innerHeight*.655,vx=1.05,vy=0,r=0,floor=innerHeight*.878,bounced=false;
+function windGust(top){let e=document.createElement("div");e.className="windLine";e.style.top=top+"vh";scene.appendChild(e);requestAnimationFrame(()=>e.classList.add("go"));setTimeout(()=>e.remove(),2700)}
+function leaves(){for(let i=0;i<36;i++){let e=document.createElement("div");e.className=i%5===0?"petal":"leaf";e.style.left=(Math.random()*58)+"vw";scene.appendChild(e);
+let y=-60-Math.random()*580,x=0,sp=.9+Math.random()*1.7,sw=Math.random()*6,sc=.65+Math.random()*.85,ph=Math.random()*6;
+(function fall(){let gust=.6+Math.max(0,Math.sin(performance.now()/2600+ph))*1.8;
+y+=sp*(0.7+gust*.35);x+=1.55*gust;sw+=.052*gust;
+let spiral=Math.sin(sw)*54+Math.sin(sw*2.3)*17;
+e.style.transform=`translate(${x+spiral}px,${y+Math.cos(sw)*14}px) rotate(${sw*70}deg) scale(${sc})`;
+if(y>innerHeight+70){y=-70;x=-75}requestAnimationFrame(fall)})()}}
+function sparks(){for(let i=0;i<26;i++){let e=document.createElement("div");e.className="spark";e.style.left=Math.random()*100+"vw";e.style.animationDuration=2.6+Math.random()*2.8+"s";e.style.animationDelay=Math.random()*2.4+"s";scene.appendChild(e)}}
+function fruitFall(cfg){let wrap=document.createElement("div");wrap.className="fruitWrap";
+wrap.innerHTML=`<div class="fruit" style="width:${cfg.s}px;height:${cfg.s+6}px;background:${cfg.bg}"></div><div class="fShadow" style="top:${cfg.s+5}px"></div><div class="fReflect" style="top:${cfg.s+11}px;background:radial-gradient(ellipse,${cfg.refl},transparent 70%)"></div>`;
+scene.appendChild(wrap);wrap.style.opacity=1;
+let x=innerWidth*cfg.x,y=innerHeight*cfg.y,vx=cfg.vx,vy=0,r=0,floor=innerHeight*.878,bounced=false;
 (function step(){vy+=.58;x+=vx;y+=vy;r+=vx*6.5;
-if(y>=floor){y=floor;if(!bounced){ripple(x+17,floor+46,true);tone(116,.18,.16);bounced=true}
+if(y>=floor){y=floor;if(!bounced){ripple(x+17,floor+cfg.s+12,true);tone(cfg.tone,.18,.15);bounced=true}
 vy=-vy*.34;vx*=.8;if(Math.abs(vy)<1.6)vy=0;
-if(vx<.1&&vy===0){m.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;return}}
-m.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;requestAnimationFrame(step)})()}
-setTimeout(()=>document.body.classList.add("open"),700);
-setTimeout(lightning,1650);
-setTimeout(leaves,3500);
-setTimeout(mangoFall,5100);
-setTimeout(()=>document.getElementById("shoot").classList.add("go"),6500);
-setTimeout(lightning,8000);
+if(Math.abs(vx)<.1&&vy===0){wrap.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;return}}
+wrap.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;requestAnimationFrame(step)})()}
+setTimeout(lightning,2400);
+setTimeout(()=>{leaves();windGust(30);windGust(52)},4200);
+setTimeout(()=>windGust(40),7600);
+setTimeout(sparks,9000);
+setTimeout(()=>fruitFall({x:.16,y:.655,vx:1.05,s:34,tone:116,bg:"radial-gradient(circle at 32% 24%,#fef3c7,#fbbf24 34%,#f59e0b 62%,#b45309)",refl:"rgba(245,158,11,.44)"}),6200);
+setTimeout(()=>fruitFall({x:.46,y:.685,vx:-.85,s:31,tone:132,bg:"radial-gradient(circle at 32% 24%,#ffedd5,#fb923c 38%,#ea580c 70%,#9a3412)",refl:"rgba(249,115,22,.42)"}),8400);
+setTimeout(()=>fruitFall({x:.74,y:.66,vx:-1.1,s:30,tone:148,bg:"radial-gradient(circle at 32% 24%,#fecaca,#ef4444 38%,#b91c1c 72%,#7f1d1d)",refl:"rgba(239,68,68,.4)"}),10600);
+setTimeout(()=>document.getElementById("shoot").classList.add("go"),12400);
+setTimeout(lightning,15000);
+setTimeout(()=>windGust(62),17500);
+setTimeout(()=>{let s=document.getElementById("shoot");s.classList.remove("go");void s.offsetWidth;s.classList.add("go")},20500);
 setTimeout(()=>{welcome.classList.add("show");
-[523.25,659.25,783.99,1046.5].forEach((fr,i)=>tone(fr,1.7,.085,i*.24));
-let bw=document.getElementById("barWrap");bw.style.opacity=1;let f=document.getElementById("fill");f.style.transition="width 6.2s linear";requestAnimationFrame(()=>f.style.width="100%")},8600);
-setTimeout(go,15000);
+[523.25,659.25,783.99,1046.5].forEach((fr,i)=>tone(fr,1.9,.08,i*.24))},10200);
+setTimeout(go,30000);
 </script>
 </body>
 </html>
