@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taaza Basket - Fresh Premium</title>
+<title>Taaza Basket - Fresh Premium</title> 
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Outfit,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -71,7 +71,24 @@ footer b{font-family:Fraunces,serif;color:#176B3A;font-size:22px}
 <input class="search" id="search" placeholder="🔍 Sabzi, phal, juice dhundo..." oninput="render()">
 <div class="badges"><span>🌿 100% Fresh</span><span>🚚 Fast Delivery</span><span>⭐ 4.8 Rating</span></div>
 </header>
-
+<a href="recipe.html" style="display:block;text-decoration:none;margin:16px;border-radius:24px;overflow:hidden;position:relative;border:2px solid #f2c14e;box-shadow:0 16px 40px rgba(0,0,0,.5);font-family:Georgia,serif">
+  <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1000&q=80" alt="Khana" style="width:100%;height:230px;object-fit:cover;display:block;animation:tbZoom 7s ease-in-out infinite alternate">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(10,6,2,.92));display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:20px 16px">
+    <div style="font-size:26px;animation:tbSteam 1.6s ease-in-out infinite">♨ ✨ ♨</div>
+    <div style="font-size:31px;font-weight:bold;color:#f2c14e;text-shadow:0 2px 14px #000;line-height:1.25">Aaj Kya Banana Hai?</div>
+    <div style="color:#fff;font-size:16px;line-height:1.55;margin-top:6px;text-shadow:0 1px 8px #000">
+      Recipe muft. Kati hui sabzi ghar tak.<br>Kaata peesi khatam, seedha kadhai me daalo.
+    </div>
+    <div style="margin-top:15px;background:linear-gradient(135deg,#ffe08a,#f2c14e,#e07b24);color:#1a1005;font-weight:bold;font-size:18px;padding:13px 32px;border-radius:40px;box-shadow:0 10px 26px rgba(224,123,36,.5);animation:tbPulse 1.8s ease-in-out infinite">
+      Tap Karo, Jaadu Dekho →
+    </div>
+  </div>
+</a>
+<style>
+@keyframes tbZoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes tbSteam{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes tbPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+</style>
 <div class="ad" id="ad"></div>
 <div class="dots" id="dots"></div>
 
