@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Taaza Hero | Taaza Basket Game</title>
+<style>
+*{margin:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{overflow:hidden;background:#87ceeb}
+#hud{position:fixed;top:8px;left:8px;right:8px;z-index:10;color:#fff;text-shadow:0 2px 6px #000}
+#top{display:flex;justify-content:space-between;gap:6px;font-weight:900;font-size:16px}
+.pill{background:rgba(0,50,20,.72);padding:8px 11px;border-radius:99px;border:1px solid #facc15}
+#mission{margin-top:8px;background:rgba(0,60,20,.82);padding:11px;border-radius:16px;text-align:center;font-weight:900;line-height:1.35}
+#barWrap{height:12px;background:rgba(255,255,255,.3);border-radius:99px;margin-top:7px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15);transition:.3s}
+#map{position:fixed;right:10px;top:118px;width:104px;height:104px;z-index:10;background:rgba(0,60,20,.65);border:2px solid #facc15;border-radius:16px}
+.screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,rgba(34,197,94,.88),rgba(2,44,18,.96));color:#fff;text-align:center;padding:18px}
+.card{width:100%;max-width:460px;background:rgba(0,0,0,.28);border:2px solid #facc15;border-radius:28px;padding:26px 20px;box-shadow:0 20px 60px #000}
+.card h1{font-size:42px;line-height:1.05}.card h1 span{color:#facc15}
+.card p{margin:13px 0;line-height:1.55;font-weight:700}
+input{width:100%;padding:14px;border-radius:14px;border:0;font-size:17px;text-align:center;font-weight:800}
+.btn{margin-top:14px;padding:15px 30px;border:0;border-radius:99px;background:linear-gradient(135deg,#4ade80,#15803d);color:#fff;font-weight:900;font-size:18px;border:2px solid #facc15}
+.smallBtn{padding:10px 16px;font-size:14px;background:#f97316}
+#msg{display:none;background:rgba(0,0,0,.45)}
+#joy{position:fixed;left:20px;bottom:22px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #fff;z-index:10}
+#stick{position:absolute;left:36px;top:36px;width:52px;height:52px;border-radius:50%;background:#16a34a;border:3px solid #facc15}
+#jump{position:fixed;right:22px;bottom:30px;width:86px;height:86px;border-radius:50%;border:3px solid #facc15;background:#f97316;color:#fff;font-weight:900;z-index:10}
+#pauseBtn{position:fixed;left:10px;top:118px;z-index:11;width:46px;height:46px;border-radius:50%;border:2px solid #facc15;background:rgba(0,60,20,.8);color:#fff;font-weight:900}
+</style></head><body>
+
+<div id="hud">
+ <div id="top"><span class="pill">🪙 <span id="coins">0</span></span><span class="pill">⭐ Level <span id="level">1</span></span><span class="pill">⏰ <span id="time">90</span></span><span class="pill">🧺 <span id="basket">0/8</span></span></div>
+ <div id="mission">Mission shuru karo</div>
+ <div id="barWrap"><div id="bar"></div></div>
+</div>
+<canvas id="map" width="104" height="104"></canvas>
+<button id="pauseBtn">II</button>
+<div id="joy"><div id="stick"></div></div><button id="jump">KOODO</button>
+
+<div class="screen" id="start"><div class="card">
+ <div style="letter-spacing:4px;font-weight:900;color:#bbf7d0">WELCOME TO</div>
+ <h1>Taaza <span>Basket</span></h1>
+ <p>🥬 Taaza Hero bano<br>Fal-sabzi ikatthe karo, dukaan lao,<br>scooty se ghar delivery karo.<br>Junk food se bacho!</p>
+ <input id="team" maxlength="18" placeholder="Apni team ka naam likho">
+ <br><button class="btn" id="playBtn">▶ GAME SHURU KARO</button>
+ <p id="best"></p>
+</div></div>
+
+<div class="screen" id="msg"><div class="card">
+ <h1 id="msgTitle" style="font-size:34px"></h1><p id="msgText"></p>
+ <button class="btn" id="nextBtn">Agla Mission ▶</button><br>
+ <button class="btn smallBtn" id="soundBtn">🔊 Sound: ON</button>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* TAAZA HERO FINAL
+Keywords: volumetric fog feel, god-ray sunlight, neon bloom boards, dynamic shadows,
+particles, collision, spawn, HUD, minimap, state machine, delta time, game juice */
+let scene=new THREE.Scene();scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0xd8f3dc,38,105);
+let camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,220);
+let renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x2e7d32,.95));
+let sun=new THREE.DirectionalLight(0xffe9a8,1.25);sun.position.set(28,38,18);
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;
+scene.add(sun);
+
+function mat(c,e){return new THREE.MeshStandardMaterial({color:c,emissive:e||c,emissiveIntensity:e?.35:.04,roughness:.75})}
+function box(x,y,z,w,h,d,c,parent){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m}
+function ball(x,y,z,r,c,parent){let m=new THREE.Mesh(new THREE.SphereGeometry(r,18,18),mat(c,c));
+ m.position.set(x,y,z);m.castShadow=true;(parent||scene).add(m);return m}
+function sign(text,x,y,z,w,h,bg,fg,ry){let cv=document.createElement('canvas');cv.width=1024;cv.height=256;
+ let g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1024,256);g.fillStyle=fg;
+ g.font='900 82px Arial';g.textAlign='center';g.shadowColor=fg;g.shadowBlur=30;g.fillText(text,512,152);
+ let m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
+ m.position.set(x,y,z);m.rotation.y=ry||0;scene.add(m);return m}
+function rand(a,b){return a+Math.random()*(b-a)}
+
+// Duniya
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(130,130),mat(0x43a047));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+box(0,.03,0,11,.06,120,0x374151);box(0,.04,0,120,.06,11,0x374151);
+for(let i=-5;i<6;i++){box(i*11,.09,0,.55,.05,3.2,0xffffff);box(0,.09,i*11,3.2,.05,.55,0xffffff)}
+
+let houses=[];
+[[-24,-26,0xfde68a],[24,-27,0xfbcfe8],[-27,24,0xbfdbfe],[27,24,0xfed7aa],[-42,-2,0xe9d5ff],[42,2,0xbbf7d0],[-24,42,0xffedd5],[25,43,0xdbeafe]].forEach(h=>{
+ box(h[0],3,h[1],11,6,10,h[2]);box(h[0],6.7,h[1],12,1.3,11,0xb45309);
+ box(h[0],1.6,h[1]+5.1,2.2,3.2,.25,0x78350f);houses.push(new THREE.Vector3(h[0],1,h[1]+8))});
+
+// Dukaan aur add
+box(0,3.5,-19,22,7,11,0x14532d);box(0,7.4,-19,24,1,13,0xfacc15);
+sign('🥬 TAAZA BASKET 🍎',0,9,-13.2,22,4.2,'#052e16','#facc15');
+sign('TAZA SABZI • FRESH JUICE',0,5.7,-13.2,17,2.5,'#16a34a','#ffffff');
+sign('GHAR BAITHE TAAZA',-16,4.2,-8,11,2.6,'#f97316','#ffffff',.55);
+sign('FAL KHAO SEHAT BANAO',16,4.2,-8,11,2.6,'#dc2626','#ffffff',-.55);
+sign('FAST DELIVERY ⚡',0,3,-13.2,12,2,'#111827','#facc15');
+let shopPoint=new THREE.Vector3(0,1,-10);
+for(let i=0;i<7;i++){box(-8+i*2.65,.7,-11.5,2.1,1.4,2.1,0x92400e);
+ ball(-8+i*2.65,1.75,-11.5,.58,[0xff0000,0xff8c00,0xffd700,0x32cd32,0xff1493,0x8a2be2,0xff4500][i])}
+
+// Ped, phool, customer
+for(let i=0;i<34;i++){let x=rand(-58,58),z=rand(-58,58);if(Math.abs(x)<9||Math.abs(z)<9)continue;
+ box(x,2,z,.75,4,.75,0x78350f);ball(x,5.5,z,2.5,0x15803d);ball(x+1.5,4.7,z+0.5,1.1,0x22c55e);
+ if(i%3==0)ball(x+1,3.8,z+1,.35,0xff0000)}
+let customers=[];
+for(let i=0;i<8;i++){let c=new THREE.Group();c.position.set(rand(-35,35),0,rand(-5,38));scene.add(c);
+ box(0,1.2,0,.8,1.4,.5,[0x2563eb,0xdb2777,0xf59e0b,0x7c3aed][i%4],c);ball(0,2.35,0,.42,0xb45309,c);
+ c.userData={a:rand(0,6.28),s:rand(.7,1.5)};customers.push(c)}
+
+// Hero aur scooty
+let hero=new THREE.Group();hero.position.set(0,0,10);scene.add(hero);
+box(0,1.35,0,1,1.55,.62,0x16a34a,hero);ball(0,2.6,0,.48,0xb45309,hero);ball(0,2.94,0,.5,0xfacc15,hero);
+box(-.65,1.25,0,.32,1.2,.32,0x15803d,hero);box(.65,1.25,0,.32,1.2,.32,0x15803d,hero);
+box(-.28,.35,0,.38,.75,.38,0x1f2937,hero);box(.28,.35,0,.38,.75,.38,0x1f2937,hero);
+box(0,1.5,-.72,1.15,.95,.72,0x92400e,hero);ball(-.3,2.08,-.72,.28,0xff0000,hero);ball(.3,2.08,-.72,.28,0xff8c00,hero);
+let scooty=new THREE.Group();scooty.position.set(0,.45,0);scooty.visible=false;hero.add(scooty);
+box(0,.25,0,.75,.55,2.5,0x16a34a,scooty);box(0,.75,-1.05,1.15,.95,.8,0x15803d,scooty);
+let w1=ball(0,-.15,1.15,.42,0x111827,scooty),w2=ball(0,-.15,-1.15,.42,0x111827,scooty);
+
+// Fal, sabzi, junk
+let fruits=[],junks=[];
+let fruitData=[
+ ['🍎 Seb',0xff0000,'Seb me fiber hota hai, pet saaf rakhne me madad karta hai.'],
+ ['🍊 Santra',0xff8c00,'Santre me Vitamin C hota hai, shareer ki raksha me kaam aata hai.'],
+ ['🍌 Kela',0xffd700,'Kela khelne se pehle turant taakat deta hai.'],
+ ['🥭 Aam',0xffa500,'Aam season ka fal hai, kadar se khao, zyada mat khao.'],
+ ['🍉 Tarbuch',0x16a34a,'Tarbuch me paani bahut hota hai, garmi me rahat deta hai.'],
+ ['🥕 Gajar',0xf97316,'Gajar aankho ke liye achi mani jati hai.'],
+ ['🍅 Tamatar',0xef4444,'Tamatar khane ka swad aur sehat dono badhata hai.'],
+ ['🥒 Kheera',0x22c55e,'Kheera shareer ko thanda aur halka rakhta hai.']];
+function spawnFruit(){let d=fruitData[Math.floor(Math.random()*fruitData.length)];
+ let f=ball(rand(-50,50),1,rand(-50,52),.68,d[1]);f.userData=d;fruits.push(f)}
+for(let i=0;i<16;i++)spawnFruit();
+function makeJunk(){let j=new THREE.Group();j.position.set(rand(-45,45),0,rand(-40,45));scene.add(j);
+ box(0,1,0,1.5,1.7,1.5,0x7c2d12,j);ball(0,2.25,0,.55,0x111827,j);
+ ball(-.25,2.35,.48,.12,0xff0000,j);ball(.25,2.35,.48,.12,0xff0000,j);junks.push(j)}
+for(let i=0;i<6;i++)makeJunk();
+
+// Rasta teer aur delivery ghanti
+let arrow=new THREE.Mesh(new THREE.ConeGeometry(.65,1.8,14),new THREE.MeshBasicMaterial({color:0xfacc15}));scene.add(arrow);
+let ring=new THREE.Mesh(new THREE.TorusGeometry(2.4,.18,10,36),new THREE.MeshBasicMaterial({color:0xfacc15}));
+ring.rotation.x=Math.PI/2;ring.position.copy(shopPoint);ring.position.y=.25;scene.add(ring);
+
+// Baarish particles
+let rainGeo=new THREE.BufferGeometry(),rainPos=[];
+for(let i=0;i<700;i++)rainPos.push(rand(-60,60),rand(0,35),rand(-60,60));
+rainGeo.setAttribute('position',new THREE.Float32BufferAttribute(rainPos,3));
+let rain=new THREE.Points(rainGeo,new THREE.PointsMaterial({color:0xbfdbfe,size:.18,transparent:true,opacity:.75}));
+rain.visible=false;scene.add(rain);
+
+// Sound
+let audio=null,sound=true;
+function beep(f,d){if(!sound)return;try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+ let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.type='sine';
+ g.gain.setValueAtTime(.12,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);
+ o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+
+// Controls
+let keys={},joyX=0,joyY=0,vy=0,onGround=true,touching=false;
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+let joy=document.getElementById('joy'),stick=document.getElementById('stick');
+function moveJoy(e){let r=joy.getBoundingClientRect(),x=e.clientX-r.left-62,y=e.clientY-r.top-62;
+ let len=Math.min(43,Math.hypot(x,y)),a=Math.atan2(y,x);x=Math.cos(a)*len;y=Math.sin(a)*len;
+ joyX=x/43;joyY=y/43;stick.style.left=(36+x)+'px';stick.style.top=(36+y)+'px'}
+joy.addEventListener('pointerdown',e=>{touching=true;moveJoy(e)});
+addEventListener('pointermove',e=>{if(touching)moveJoy(e)});
+addEventListener('pointerup',()=>{touching=false;joyX=joyY=0;stick.style.left='36px';stick.style.top='36px'});
+document.getElementById('jump').onclick=()=>{if(onGround&&playing){vy=8.5;onGround=false;beep(520,.12)}};
+
+// Management / state machine
+let playing=false,paused=false,coins=0,level=1,phase='collect',got=0,need=8,time=90,shake=0,hitWait=0;
+let deliveryPoint=houses[0],team=localStorage.getItem('tb_team')||'',best=+(localStorage.getItem('tb_best')||0);
+document.getElementById('team').value=team;
+document.getElementById('best').innerText=best?'🏆 Tumhara best score: '+best+' coins':'';
+function save(){if(coins>best){best=coins;localStorage.setItem('tb_best',best)}localStorage.setItem('tb_team',team)}
+function hud(){document.getElementById('coins').innerText=coins;document.getElementById('level').innerText=level;
+ document.getElementById('basket').innerText=got+'/'+need;
+ document.getElementById('bar').style.width=Math.min(100,got/need*100)+'%'}
+function mission(t){document.getElementById('mission').innerText=t}
+function startLevel(){phase='collect';got=0;need=7+level*2;time=Math.max(55,95-level*5);
+ rain.visible=level%3==0;scene.fog.near=rain.visible?24:38;
+ scooty.visible=false;ring.position.copy(shopPoint);ring.position.y=.25;
+ mission('🥬 Mission '+level+': '+need+' taaze fal-sabzi ikatthe karo. Teer ke peeche jao!');
+ hud();playing=true;paused=false}
+function showMsg(t,x){playing=false;save();document.getElementById('msgTitle').innerText=t;
+ document.getElementById('msgText').innerHTML=x;document.getElementById('msg').style.display='flex'}
+document.getElementById('playBtn').onclick=()=>{team=document.getElementById('team').value.trim()||'Taaza Team';
+ document.getElementById('start').style.display='none';beep(660,.18);startLevel()};
+document.getElementById('nextBtn').onclick=()=>{document.getElementById('msg').style.display='none';startLevel()};
+document.getElementById('soundBtn').onclick=e=>{sound=!sound;e.target.innerText=sound?'🔊 Sound: ON':'🔇 Sound: OFF'};
+document.getElementById('pauseBtn').onclick=()=>{if(!playing)return;paused=!paused;
+ mission(paused?'⏸ Game ruka hai. Dobara II dabao.':'▶ Game chal raha hai!')};
+
+function nearestFruit(){let n=null,b=9999;fruits.forEach(f=>{let d=hero.position.distanceTo(f.position);if(d<b){b=d;n=f}});return n}
+function target(){return phase=='collect'?(nearestFruit()?nearestFruit().position:shopPoint):phase=='shop'?shopPoint:deliveryPoint}
+
+let map=document.getElementById('map').getContext('2d');
+function drawMap(){map.clearRect(0,0,104,104);map.fillStyle='#14532d';map.fillRect(0,0,104,104);
+ function dot(p,c,s){map.fillStyle=c;map.beginPath();map.arc(52+p.x*.82,52+p.z*.82,s,0,7);map.fill()}
+ fruits.forEach(f=>dot(f.position,'#facc15',2.5));junks.forEach(j=>dot(j.position,'#ef4444',3.5));
+ dot(shopPoint,'#ffffff',5);dot(target(),'#ff00ff',5);dot(hero.position,'#22c55e',5)}
+
+let last=performance.now();
+function animate(now){requestAnimationFrame(animate);let dt=Math.min(.05,(now-last)/1000);last=now;
+ customers.forEach(c=>{c.userData.a+=dt*.25;c.position.x+=Math.sin(c.userData.a)*dt*c.userData.s;
+  c.position.z+=Math.cos(c.userData.a)*dt*c.userData.s;c.rotation.y=c.userData.a});
+ if(rain.visible){let p=rainGeo.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*24;if(y<0)y=34;p.setY(i,y)}p.needsUpdate=true}
+ if(playing&&!paused){
+  time-=dt;document.getElementById('time').innerText=Math.max(0,Math.ceil(time));
+  if(time<=0){beep(180,.4);showMsg('⏰ Time Khatm',team+', koi baat nahi.<br>Taaza cheez ki kadar karne wala haar nahi manta.<br>Score: <b>'+coins+' coins</b>');level=1}
+  let x=joyX,z=joyY;
+  if(keys['a']||keys['arrowleft'])x=-1;if(keys['d']||keys['arrowright'])x=1;
+  if(keys['w']||keys['arrowup'])z=-1;if(keys['s']||keys['arrowdown'])z=1;
+  let len=Math.hypot(x,z),speed=(phase=='delivery'?17:11.5)+level*.35;
+  if(len>.12){hero.position.x+=x/len*speed*dt;hero.position.z+=z/len*speed*dt;
+   hero.rotation.y=Math.atan2(x,z);if(onGround)hero.position.y=Math.abs(Math.sin(now*.014))*.12}
+  hero.position.x=Math.max(-56,Math.min(56,hero.position.x));
+  hero.position.z=Math.max(-56,Math.min(56,hero.position.z));
+  if(!onGround){hero.position.y+=vy*dt;vy-=23*dt;if(hero.position.y<=0){hero.position.y=0;onGround=true}}
+  w1.rotation.x+=dt*9;w2.rotation.x+=dt*9;
+
+  if(phase=='collect')fruits.slice().forEach((f,i)=>{f.rotation.y+=dt*3;f.position.y=1+Math.sin(now*.004+i)*.25;
+   if(hero.position.distanceTo(f.position)<1.8){got++;coins+=10;shake=.22;beep(880,.12);
+    scene.remove(f);fruits.splice(fruits.indexOf(f),1);spawnFruit();hud();
+    if(got>=need){phase='shop';mission('🧺 Basket bhar gayi! Ab Taaza Basket dukaan par wapas jao. Gulabi nishan dekho!');beep(990,.25)}
+    else mission('🥬 '+got+'/'+need+' ho gaya! Aur taaza fal-sabzi lao. Junk se bacho!')}});
+
+  if(phase=='shop'&&hero.position.distanceTo(shopPoint)<3.2){phase='delivery';coins+=30;scooty.visible=true;
+   deliveryPoint=houses[Math.floor(Math.random()*houses.length)];
+   ring.position.copy(deliveryPoint);ring.position.y=.25;beep(740,.25);hud();
+   mission('🛵 Scooty ready! Gulabi nishan wale ghar tak delivery karo. Jaldi!')}
+  if(phase=='delivery'&&hero.position.distanceTo(deliveryPoint)<3.4){coins+=60;level++;beep(1180,.35);
+   let d=fruitData[Math.floor(Math.random()*fruitData.length)];hud();
+   showMsg('🏆 Delivery Poori!',team+' ne kamaal kar diya!<br><br>'+d[0]+' ki baat:<br>'+d[2]+'<br><br>🪙 Score: <b>'+coins+' coins</b>')}
+
+  hitWait-=dt;
+  junks.forEach(j=>{let dir=new THREE.Vector3().subVectors(hero.position,j.position);dir.y=0;
+   if(dir.length()<27)j.position.add(dir.normalize().multiplyScalar(dt*(2.4+level*.5)));
+   j.rotation.y+=dt*2.4;
+   if(hero.position.distanceTo(j.position)<1.7&&hitWait<=0){hitWait=1.4;shake=.8;coins=Math.max(0,coins-20);
+    if(got>0&&phase=='collect')got--;beep(160,.3);hud();
+    mission('⚠️ Junk ne pakad liya! -20 coins, 1 fal gir gaya. Bhaago Hero!')}});
+  if(shake>0)shake-=dt;
+  let t=target();arrow.position.set(hero.position.x,4.5+Math.sin(now*.006)*.3,hero.position.z);
+  arrow.lookAt(t.x,arrow.position.y,t.z);arrow.rotateX(Math.PI/2);
+  ring.rotation.z+=dt*2;drawMap();
+ }
+ camera.position.set(hero.position.x+(shake>0?(Math.random()-.5)*shake:0),18,hero.position.z+21);
+ camera.lookAt(hero.position.x,1,hero.position.z-5);
+ renderer.render(scene,camera)}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+hud();
+</script></body></html>
